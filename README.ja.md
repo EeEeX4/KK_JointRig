@@ -4,7 +4,7 @@
 
 **Koikatsu (KK) 用関節補正プラグイン** · 1.0
 
-[ダウンロード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [リリースノート](CHANGELOG.md) · [使い方](docs/1.0/ガイド.ja.txt)
+[ダウンロード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [リリースノート](CHANGELOG.md) · [使い方](docs/1.0/ガイド.ja.txt) · [GPL-3.0](LICENSE)
 
 KK_JointRig は、キャラクターの体型と動きに合わせて関節まわりの輪郭を整えます。深くしゃがんだときは膝前の丸みと膝裏の密着感を保ち、脚を高く上げたときはお尻と太ももの境目のくぼみを和らげます。腕を上げると鎖骨と肩が自然に連動します。体に沿った衣装も一緒に動かし、肘が袖から、膝がストッキングから突き出るのを抑えます。
 
@@ -103,3 +103,7 @@ KK_JointRig はボーンとメッシュから関節の位置と周囲の形状�
 ## アンインストール
 
 本編とスタジオを終了し、`BepInEx/plugins/KK_JointRig/KK_JointRig.dll` を削除します。設定を残す場合は `BepInEx/config/kk.kneerig.cfg` を残してください。
+
+## ライセンス
+
+KK_JointRig のプログラムコードには [GNU GPL 第 3 版](LICENSE)（GPL-3.0-only）が適用されます。第三者の素材に関する権利は各権利者に帰属します。

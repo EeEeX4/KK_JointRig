@@ -17,6 +17,7 @@ def main():
         parser.error("Output must be a .zip file")
 
     files = {
+        "LICENSE": (ROOT / "LICENSE").read_bytes(),
         "BepInEx/plugins/KK_JointRig/KK_JointRig.dll": (ROOT / "bin/KK_JointRig.dll").read_bytes()
     }
     for guide in [ROOT / "使用说明.txt", ROOT / "docs/1.0/Guide.en.txt",

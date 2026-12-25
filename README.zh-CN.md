@@ -4,7 +4,7 @@
 
 **Koikatsu (KK) 角色关节补正插件** · 1.0
 
-[下载安装包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [发布说明](CHANGELOG.md) · [使用说明](使用说明.txt)
+[下载安装包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [发布说明](CHANGELOG.md) · [使用说明](使用说明.txt) · [GPL-3.0](LICENSE)
 
 KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲时让膝前保留弧度、膝窝贴合，抬腿时减轻臀腿交界的凹陷，抬臂时让锁骨和肩膀自然跟随。贴身衣物也会随动作调整，减少肘尖穿出袖子、膝盖穿出丝袜等问题。
 
@@ -103,3 +103,7 @@ KK_JointRig 先根据角色骨骼和网格确定关节的位置与周围形状�
 ## 卸载
 
 退出游戏和工作室后移除 `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`。如需保留设置，请保留 `BepInEx/config/kk.kneerig.cfg`。
+
+## 开源协议
+
+KK_JointRig 插件代码采用 [GNU 通用公共许可证第 3 版](LICENSE)（GPL-3.0-only）。第三方素材的权利归各自权利人所有。

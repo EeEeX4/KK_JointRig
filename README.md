@@ -4,7 +4,7 @@
 
 **Joint corrections for Koikatsu (KK)** · 1.0
 
-[Download](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [Release notes](CHANGELOG.md) · [User guide](docs/1.0/Guide.en.txt)
+[Download](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [Release notes](CHANGELOG.md) · [User guide](docs/1.0/Guide.en.txt) · [GPL-3.0](LICENSE)
 
 KK_JointRig shapes the contours around joints as a character moves. In a deep squat, it rounds the front of the knee while keeping the thigh and calf in contact behind it. It softens the hollow where the thigh meets the hip during a high leg lift and lets the collarbone follow a raised arm. Fitted clothing follows the body to reduce clipping at elbows and knees.
 
@@ -103,3 +103,7 @@ Click **Export dump** and reproduce the issue within 12 seconds. Click **Stop & 
 ## Uninstalling
 
 Close the game and Studio, then remove `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`. Keep `BepInEx/config/kk.kneerig.cfg` to retain your settings.
+
+## License
+
+The KK_JointRig plugin code is licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only). Third-party assets remain subject to their respective licenses.
