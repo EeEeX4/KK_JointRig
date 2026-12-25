@@ -1,0 +1,42 @@
+﻿KK_JointRig 1.0  |  English
+For Koikatsu (KK) only. Works in the main game, character editor and Studio.
+KK_JointRig detects standard KK male and female rigs automatically. No extra setup is needed.
+
+KK_JointRig adjusts the shape of the shoulders, arms, hips and knees as a character moves. It also helps fitted clothing follow the body.
+
+Installation
+1. Install BepInEx first. Save your scene and close the game, Studio and VR. If the files already exist, back up the DLL and configuration outside the plugins folder.
+2. Merge the BepInEx folder from the archive into your game folder. Check that the DLL is located at
+   BepInEx/plugins/KK_JointRig/KK_JointRig.dll
+3. Keep just one active copy of KK_JointRig. Avoid using other plugins that control the same joints at the same time.
+
+Panel and language
+• In the main game or character editor, press Left Ctrl + K. To change this shortcut, find “Panel shortcut” in BepInEx Configuration Manager.
+• In Studio, click RIG at the lower left. If the button is missing, check KKAPI. With Configuration Manager installed, you can also press F1 and search for “Show joint panel”.
+• Open the language menu beside the zoom buttons in the title bar. Choose 中文, English, 日本語 or 한국어. Click outside the menu or press Esc to close it. The change takes effect immediately and is saved. Auto follows your system language and uses English for unsupported languages. Restart to refresh descriptions in Configuration Manager.
+• Drag the title to move the panel. Use − and + to resize it. Click the percentage to reset to 100%. Hide closes the panel while corrections stay active.
+
+Using corrections
+• Check that the panel says “Enabled”. KK_JointRig takes over each joint you turn on, even if the game’s built-in correction is off.
+• Turn a joint off in KK_JointRig to return it to the game. Built-in correction resumes only if it was enabled in the game. Disabling KK_JointRig returns all joints to the game.
+• Under Target, choose Global or a character. Click joints on the diagram to toggle them. L and R refer to the character’s own left and right. Individual settings last until the character is reloaded. Click Reset to return to global settings.
+
+Strength and clothing fit
+Choose a Target and pause on the pose you want to fix. All six values default to 1.0. Try changing one value at a time by 0.1, then play the motion to check it. Click a number to type a value such as 1.2. Press Enter to apply or Esc to cancel. Enter 1 to restore that setting’s default.
+
+Body shape
+• Clavicle motion (0–1.2) — Enable the clavicle on the relevant side. Lower the value if the shoulder shrugs too high as the arm rises. Raise it if the shoulder barely moves. Use − / + for steps of 0.1, or hold Shift for steps of 0.5.
+• Keep wrist in place when bending elbow (on by default) — Helps keep the wrist in its posed position as the clavicle moves. Enable it if the hand drifts.
+• Thigh above knee (0–1.5) — Enable the corresponding knee. This shapes the transition from the lower thigh to the front of the bent knee. Raise it for a flat contour or lower it for a bulge. It does not control contact behind the knee.
+• Hip contour (0–1.0, default 1.0) — Enable the corresponding hip. This smooths the transition from the buttock to the thigh when the leg lifts forward or outward. Lower the value if the area looks too full. Raise it toward the maximum of 1.0 if you see a dent. Zero disables only this surface correction. Hip bone correction stays active.
+
+Clothing
+Turn on “Reduce clothing clipping” to show three sliders, each ranging from 0 to 2.5. Higher values push the fabric outward. Increase gradually if skin shows through, or decrease if the fabric bulges or floats. Zero disables that adjustment. If nothing changes, check the joint on the relevant side and try the pose below.
+• Underwear (hip) — Lift a leg or sit down to check clearance at the crotch and inner edges of the leg openings.
+• Stockings (knee) — Bend the knee to check clearance over the kneecap on stockings or tights.
+• Sleeves (elbow) — Cross the arms or bend the elbow deeply to check the sleeve around the tip and sides of the elbow.
+
+Limits and feedback
+Deep knee bends, high leg lifts out to the side and layered outfits can still cause creases or clipping. For sudden knee movement, include a short video. Click “Export dump” and reproduce the issue within 12 seconds. “Stop & save” ends the recording early. Find the file in the dump folder under the game folder or click “Copy path”. Review character names, plugin lists and mesh data before sharing. Include the game mode, body shape and steps to reproduce.
+
+To uninstall, close the game and Studio and remove the DLL. The settings file is BepInEx/config/kk.kneerig.cfg.
