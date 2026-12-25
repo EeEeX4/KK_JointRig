@@ -1,103 +1,105 @@
 # KK_JointRig
 
-**Koikatsu (KK) 角色关节补正插件** · 1.0
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-[下载安装包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [发布说明](CHANGELOG.md) · [简体中文](使用说明.txt) · [English](docs/1.0/Guide.en.txt) · [日本語](docs/1.0/ガイド.ja.txt) · [한국어](docs/1.0/사용설명서.ko.txt)
+**Joint corrections for Koikatsu (KK)** · 1.0
 
-KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲时让膝前保留弧度、膝窝贴合，抬腿时减轻臀腿交界的凹陷，抬臂时让锁骨和肩膀自然跟随。贴身衣物也会随动作调整，减少肘尖穿出袖子、膝盖穿出丝袜等问题。
+[Download](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [Release notes](CHANGELOG.md) · [User guide](docs/1.0/Guide.en.txt)
 
-适用于 **KK 主游戏、角色编辑器和工作室**。本安装包不适用于 Koikatsu Sunshine（KKS）。
+KK_JointRig shapes the contours around joints as a character moves. In a deep squat, it rounds the front of the knee while keeping the thigh and calf in contact behind it. It softens the hollow where the thigh meets the hip during a high leg lift and lets the collarbone follow a raised arm. Fitted clothing follows the body to reduce clipping at elbows and knees.
 
-![深蹲时的膝前弧度与膝窝贴合](docs/1.0/squat.png)
+Supports standard male and female characters in the **KK main game, character editor and Studio**. This build does not support Koikatsu Sunshine (KKS).
 
-左图为游戏原生补正，右图为 KK_JointRig 1.0 默认强度。全部使用 DX4 V1.6 第一套服装在 KK 主工作室拍摄。深蹲采用同一动作帧，下方三组用 IK 手动摆姿。每组固定相机、光照和姿势输入，保留游戏原生关节开关，仅切换插件总开关。
+![Front and back of the knee in a deep squat](docs/1.0/squat.png)
 
-## 安装
+**Left** shows the game's built-in corrections. **Right** shows KK_JointRig 1.0 at its default strengths. All four comparisons use DX4 V1.6 in the first outfit in KK Studio. The squat uses the same animation frame in both shots. The other three poses were set by hand using inverse kinematics (IK). Each pair uses the same camera, lighting, pose and in-game joint settings. Only the plugin's master switch changes.
 
-1. 确认游戏已安装 **BepInEx**。保存场景并退出游戏、工作室和 VR。若已有 KK_JointRig，请先将原 DLL 和配置备份到插件目录之外。
-2. 下载并解压 `KK_JointRig_1.0.zip`，把其中的 `BepInEx` 文件夹合并到游戏根目录，与 `Koikatu.exe` 同级。
-3. 确认插件位于 `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`。只保留一份启用的 DLL，避免多个插件同时接管同一关节。
+## Installation
 
-| 使用环境 | 打开面板 |
+1. Install **BepInEx**. Save your scene and close the game, Studio and VR. If KK_JointRig is already installed, back up its DLL and configuration outside the plugins folder.
+2. Extract `KK_JointRig_1.0.zip`. Merge the `BepInEx` folder into the game folder alongside `Koikatu.exe`.
+3. Check for `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`. Keep only one active copy and avoid letting multiple plugins control the same joint.
+
+| Where | Open the panel |
 | --- | --- |
-| 主游戏、角色编辑器 | 按 **左 Ctrl + K** |
-| 工作室 | 点击左下角的 **RIG** 按钮。看不到按钮时请检查 KKAPI |
-| 已安装 BepInEx 配置管理器 | 按 **F1**，搜索“显示关节面板” |
+| Main game or character editor | Press **Left Ctrl + K** |
+| Studio | Click **RIG** at the lower left. Check KKAPI if the button is missing. |
+| BepInEx Configuration Manager | Press **F1** and search for **Show joint panel**. |
 
-## 第一次使用
+## Getting started
 
-确认面板显示“Enabled”（插件已启用），先用默认强度播放动作。想比较效果，可以在工作室暂停动作，选中一个角色，只切换一侧的关节开关。
+Check that the panel says **Enabled** and play a motion at the default settings. To compare the two sides, pause in Studio, select a character and toggle a joint on just one side.
 
-![KK_JointRig 英文控制面板，包含作用对象、左右关节开关和强度调节](docs/1.0/panel-en.png)
+![English panel with target selection, joint switches and strength controls](docs/1.0/panel-en.png)
 
-- **选择角色**　在“Target”（作用对象）中选择全局或单个角色。单独设置仅在本次加载期间有效，点击“恢复全局”即可取消。
-- **切换关节**　点击身体图中的部位。左右以角色自身为准，图中的 L 对应角色左侧。
-- **接管与恢复**　开启的关节由 KK_JointRig 接管，无需先开原生补正。关闭某个关节后，游戏按原有设置处理该关节，原本关闭的原生补正仍保持关闭。关闭整个插件会交还所有关节。
-- **调整面板**　拖动左上角标题移动窗口，用 − / + 缩放，点击百分比恢复 100%。在旁边的下拉菜单切换语言。“Hide”（隐藏）只收起面板，补正继续生效。
+- **Target** lets you choose global settings or a single character. Individual settings last until you reload that character. Click **Reset** to return to global settings.
+- **Joint switches** work independently. Click a joint on the diagram to toggle it. L and R refer to the character's own left and right.
+- **Game settings** stay intact. KK_JointRig controls each enabled joint even if its built-in correction is off. Turn a joint off to return it to its original game setting. Disabling the plugin releases all joints.
+- **Panel controls** let you drag the title at the upper left to move the window. Use − / + to resize it, click the percentage to restore 100%, and choose a language from the adjacent menu. **Hide** closes the panel while corrections stay active.
 
-## 功能与实现原理
+## How the corrections work
 
-KK_JointRig 先根据角色骨骼和网格确定关节的位置与周围形状。动作播放时，辅助骨骼负责带动大范围的弯曲和扭转，蒙皮权重决定每个顶点跟随哪些骨骼。膝窝、腋下、臀腿交界等局部区域再通过 **BlendShape** 微调。可以把它理解为预先算好几种局部形状，播放时根据姿势连续混合。
+KK_JointRig reads the skeleton and mesh to locate joints and measure their surrounding contours. Helper bones distribute bending and twisting. Skin weights determine how much each vertex follows each bone. Local **BlendShapes** refine areas such as the back of the knee, the underarm and the hip crease. The plugin blends these shapes continuously as the pose changes.
 
-### 膝盖与膝窝
+### Knees
 
-插件分别读取左右腿的形状和屈膝角度，为膝前和膝后设置不同的旋转中心。屈膝时，膝前的辅助骨骼沿弧线带动髌骨周围的皮肤，膝后则向内收，再微调膝窝表面，让大腿和小腿的轮廓在弯曲处贴合。因此，调节“膝前大腿凸起”时，膝窝仍能保持贴合。
+Each leg has separate pivot points for the front and back of the knee based on leg shape and bend angle. As the knee bends, the front follows an arc around the kneecap while the back draws inward. A local correction maintains contact between the thigh and calf, so you can adjust **Thigh above knee** independently.
 
-### 髋部与臀腿轮廓
+### Hips and thighs
 
-抬腿或向外侧打开大腿时，插件先调整髋部和臀部的辅助骨骼，再根据前屈、后伸和外展的幅度混合局部形状。随着腿的方向和角度变化，补正范围会在臀部和大腿根部之间平滑过渡，减轻深屈髋时的体积损失和突兀折角。
+When a leg lifts forward or out to the side, the plugin adjusts helper bones around the hip and buttock. It blends local shapes according to hip flexion, extension and sideways movement. The correction shifts gradually between the buttock and upper thigh to preserve volume and soften sharp angles in deep bends.
 
-![高抬腿时的髋部与大腿轮廓](docs/1.0/highknee.png)
+![Hip and thigh contours during a high leg lift](docs/1.0/highknee.png)
 
-右大腿从竖直向下抬起约 **136.5°**。保持膝盖和脚踝的 IK 目标不变，比较短裤侧面、大腿根部和膝前的轮廓。
+The right thigh is raised about **136.5°** from straight down. With the knee and ankle IK targets fixed, compare the side of the shorts, the upper thigh and the front of the knee.
 
-### 锁骨、肩膀与腋下
+### Collarbone, shoulder and underarm
 
-锁骨根据上臂抬起的方向和幅度联动。肩部通过腋下辅助骨骼和局部蒙皮调整手臂与躯干之间的过渡。开启“屈肘时保持手腕位置”后，插件会记录锁骨调整前的手腕位置，再通过反向运动学（IK）调整上臂和前臂，尽量让手腕留在原位。
+The collarbone follows the direction and height of the upper arm. Underarm helper bones and local skin weights smooth the transition between the arm and torso. With **Keep wrist in place when bending elbow** enabled, the plugin records the wrist position before moving the collarbone, then uses IK to adjust the upper arm and forearm to keep the wrist near that position.
 
-**单臂高举时的肩部补正**
+**Shoulder correction with one arm raised**
 
-![右臂接近伸直时的肩部补正](docs/1.0/shoulder.png)
+![Right shoulder with the arm raised and nearly straight](docs/1.0/shoulder.png)
 
-只抬起角色的右臂，让左臂自然下垂。两张图中右臂都接近伸直，以另一侧肩膀为参照，观察肩线和腋下轮廓。
+Only the right arm is raised. It stays nearly straight in both images. Use the relaxed left shoulder as a reference when comparing the shoulder line and underarm.
 
-### 手肘与前臂
+### Elbow and forearm
 
-插件把手臂的扭转分散到多根辅助骨骼上。弯曲手肘时，肘窝内侧和肘尖外侧分别处理，内侧随弯曲收拢，外侧通过局部形变修整弧度。袖子仍有穿模时，可以单独增加肘部附近的衣料余量。
+Several helper bones share the twist of the arm. As the elbow bends, the inner crease closes while a local shape rounds the outer tip. If the elbow still pokes through a sleeve, increase the clearance around it with **Sleeves**.
 
-![右肘屈曲约 150 度时的肘尖与肘窝](docs/1.0/flex150.png)
+![Inner crease and outer tip of the right elbow at 150 degrees](docs/1.0/flex150.png)
 
-手臂完全伸直记为 0°。两张图中右肘的实测屈曲角度均为 **150.0°**。肩、肘、腕的骨骼位置一致，便于单独观察肘尖的弧度、肘窝折痕以及上下臂的过渡。
+A straight arm measures 0°. The right elbow measures **150.0°** in both images. The shoulder, elbow and wrist positions match so you can compare the tip, crease and transition from upper arm to forearm.
 
-### 腰背
+### Lower back
 
-插件读取三段脊柱的旋转，计算躯干弯曲和扭转的幅度，再分别调整腰部和背部辅助骨骼的位置、旋转与缩放，让弯腰和转身时的形变分布在多段躯干上。
+The plugin measures bending and twisting across three spine segments. It adjusts the rotation, position and scale of helper bones along the back and waist to spread the movement across the torso.
 
-### 贴身衣物防穿模
+### Fitted clothing
 
-绑定衣物时，插件为识别到的衣物生成局部向外撑开的形状。动作播放时，髋部控制内裤裆部和裤脚内侧，膝盖控制丝袜膝前，手肘控制袖子肘尖和两侧。三处可以分别调节。补正由姿势驱动，无法检测每一处衣料碰撞，多层或特殊剪裁的服装仍可能穿模。
+When binding a supported garment, the plugin creates shapes that push the fabric outward locally. Hip movement drives the crotch and leg openings of underwear, knee movement drives the front of stockings, and elbow movement drives the tip and sides of sleeves. Each area has its own slider. The adjustments follow the pose, so layers and unusual cuts can still clip.
 
-## 强度怎么调
+## Adjusting strength
 
-六项强度默认都是 **1.0**。建议先暂停在问题姿势，每次只改一项，按 0.1 的幅度微调，再播放完整动作检查。点击数值可直接输入，按 Enter 确认、Esc 取消。
+All six values default to **1.0**. Pause on the pose you want to improve, adjust one value at a time in steps of 0.1, then replay the motion. Click a number to type a value. Press Enter to apply or Esc to cancel.
 
-| 面板选项 | 范围 | 调整建议 |
+| Setting | Range | When to adjust |
 | --- | --- | --- |
-| 锁骨联动强度 | 0–1.2 | 抬臂时耸肩明显就调低，肩膀跟随不足就调高 |
-| 膝前大腿凸起 | 0–1.5 | 屈膝时膝前太平就调高，出现鼓包就调低 |
-| 髋部凹陷矫正 | 0–1.0 | 臀腿过于饱满就调低。设为 0 只关闭表面矫正，髋部骨骼补正仍生效 |
-| 内裤防穿模幅度 | 0–2.5 | 坐下或抬腿时检查裆部和裤脚内侧 |
-| 丝袜防穿模幅度 | 0–2.5 | 深屈膝时检查膝盖正面 |
-| 袖子防穿模幅度 | 0–2.5 | 抱臂时检查肘尖和两侧 |
+| Clavicle motion | 0–1.2 | Lower it if the shoulder shrugs too high. Raise it if the shoulder barely follows the arm. |
+| Thigh above knee | 0–1.5 | Raise it for a flat contour or lower it for a bulge above the bent knee. |
+| Hip contour | 0–1.0 | Lower it if the area looks too full. At 0 the hip bones still move and the surface correction is off. |
+| Underwear | 0–2.5 | Check the crotch and inner leg openings while sitting or lifting a leg. |
+| Stockings | 0–2.5 | Check the front of the knee in a deep bend. |
+| Sleeves | 0–2.5 | Check the tip and sides of the elbow with arms crossed. |
 
-衣物选项需要开启“贴身衣物防穿模”和对应侧的关节补正。皮肤穿出时调高，衣料悬空时调低。设为 0 可单独关闭该项。
+Enable **Reduce clothing clipping** and the corresponding joint on the affected side. Raise the value if skin shows through, lower it if fabric floats away, or set it to 0 to disable that adjustment.
 
-## 限制与问题反馈
+## Limitations and feedback
 
-极端屈膝、大幅外展或多层服装仍可能出现折痕、跳动或穿模。如果可以复现，请附上运行环境、角色体型、触发步骤，以及同一姿势下开关补正的对比图。动态问题最好附一段短视频。
+Deep knee bends, wide leg spreads and layered clothing can still cause creases, sudden movement or clipping. Please include your setup, body proportions, reproduction steps and matching screenshots with corrections on and off. A short video helps with motion issues.
 
-需要记录动作时，点击“导出 Dump”，在 12 秒内复现问题，或点击“停止并保存”提前结束。文件保存在游戏根目录的 `dump` 文件夹。分享前请检查其中的角色名、插件列表和网格信息。
+Click **Export dump** and reproduce the issue within 12 seconds. Click **Stop & save** to finish early. Files go into the `dump` folder in the game directory. Check character names, plugin lists and mesh data before sharing.
 
-## 卸载
+## Uninstalling
 
-退出游戏和工作室后移除 `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`。如需保留设置，请保留 `BepInEx/config/kk.kneerig.cfg`。
+Close the game and Studio, then remove `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`. Keep `BepInEx/config/kk.kneerig.cfg` to retain your settings.
