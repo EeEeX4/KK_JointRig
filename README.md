@@ -10,7 +10,7 @@ KK_JointRig shapes the contours around joints as a character moves. In a deep sq
 
 Supports standard male and female characters in the **KK main game, character editor and Studio**. This build does not support Koikatsu Sunshine (KKS).
 
-![Front and back of the knee in a deep squat](docs/1.0/squat.png)
+![Front and back of the knee in a deep squat](docs/1.0/squat-en.png)
 
 **Left** shows the game's built-in corrections. **Right** shows KK_JointRig 1.0 at its default strengths. All four comparisons use DX4 V1.6 in the first outfit in KK Studio. The squat uses the same animation frame in both shots. The other three poses were set by hand using inverse kinematics (IK). Each pair uses the same camera, lighting, pose and in-game joint settings. Only the plugin's master switch changes.
 
@@ -49,7 +49,7 @@ Each leg has separate pivot points for the front and back of the knee based on l
 
 When a leg lifts forward or out to the side, the plugin adjusts helper bones around the hip and buttock. It blends local shapes according to hip flexion, extension and sideways movement. The correction shifts gradually between the buttock and upper thigh to preserve volume and soften sharp angles in deep bends.
 
-![Hip and thigh contours during a high leg lift](docs/1.0/highknee.png)
+![Hip and thigh contours during a high leg lift](docs/1.0/highknee-en.png)
 
 The right thigh is raised about **136.5°** from straight down. With the knee and ankle IK targets fixed, compare the side of the shorts, the upper thigh and the front of the knee.
 
@@ -59,7 +59,7 @@ The collarbone follows the direction and height of the upper arm. Underarm helpe
 
 **Shoulder correction with one arm raised**
 
-![Right shoulder with the arm raised and nearly straight](docs/1.0/shoulder.png)
+![Right shoulder with the arm raised and nearly straight](docs/1.0/shoulder-en.png)
 
 Only the right arm is raised. It stays nearly straight in both images. Use the relaxed left shoulder as a reference when comparing the shoulder line and underarm.
 
@@ -67,7 +67,7 @@ Only the right arm is raised. It stays nearly straight in both images. Use the r
 
 Several helper bones share the twist of the arm. As the elbow bends, the inner crease closes while a local shape rounds the outer tip. If the elbow still pokes through a sleeve, increase the clearance around it with **Sleeves**.
 
-![Inner crease and outer tip of the right elbow at 150 degrees](docs/1.0/flex150.png)
+![Inner crease and outer tip of the right elbow at 150 degrees](docs/1.0/flex150-en.png)
 
 A straight arm measures 0°. The right elbow measures **150.0°** in both images. The shoulder, elbow and wrist positions match so you can compare the tip, crease and transition from upper arm to forearm.
 
