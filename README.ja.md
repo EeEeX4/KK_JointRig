@@ -1,14 +1,19 @@
-# KK_JointRig
+# KK_JointRig / KKS_JointRig
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
-**Koikatsu (KK) 用関節補正プラグイン** · 1.0
+**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.1
 
-[ダウンロード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [リリースノート](CHANGELOG.md) · [使い方](docs/1.0/ガイド.ja.txt) · [GPL-3.0](LICENSE)
+[ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig は、キャラクターの体型と動きに合わせて関節まわりの輪郭を整えます。深くしゃがんだときは膝前の丸みと膝裏の密着感を保ち、脚を高く上げたときはお尻と太ももの境目のくぼみを和らげます。腕を上げると鎖骨と肩が自然に連動します。体に沿った衣装も一緒に動かし、肘が袖から、膝がストッキングから突き出るのを抑えます。
 
-**KK 本編・キャラメイク・スタジオ**で標準の男女キャラクターに対応しています。コイカツ！サンシャイン（KKS）には対応していません。
+両タイトルの本編・キャラメイク・スタジオで標準の男女キャラクターに対応しています。お使いのゲーム用のパッケージを選んでください。
+
+| ゲーム | ダウンロード | 使い方 | DLL |
+| --- | --- | --- | --- |
+| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [使い方](docs/1.0/ガイド.ja.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [使い方](docs/KKS/1.0/ガイド.ja.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![深くしゃがんだときの膝前の丸みと膝裏の密着感](docs/1.0/squat-grid40-en.png)
 
@@ -17,13 +22,13 @@ KK_JointRig は、キャラクターの体型と動きに合わせて関節ま�
 ## インストール
 
 1. **BepInEx** が導入されていることを確認します。シーンを保存し、本編・スタジオ・VR を終了します。すでに導入済みの場合は、DLL と設定ファイルをプラグインフォルダーの外にバックアップしてください。
-2. `KK_JointRig_1.0.zip` を展開し、中の `BepInEx` フォルダーを `Koikatu.exe` と同じ階層にある同名フォルダーに統合します。
-3. `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` があることを確認します。有効な DLL は 1 つだけにし、同じ関節を複数のプラグインで同時に制御しないでください。
+2. アーカイブ内の `BepInEx` フォルダーをゲームのフォルダーに統合します。
+3. 上の表で DLL の配置先を確認します。KKS 版の導入前に古い `KKS_KneeRig.dll` を移動し、各ゲームで有効な DLL は 1 つだけにしてください。
 
 | 使用環境 | パネルの開き方 |
 | --- | --- |
 | 本編・キャラメイク | **左 Ctrl + K** を押します。 |
-| スタジオ | 左下の **RIG** をクリックします。表示されない場合は KKAPI を確認してください。 |
+| スタジオ | 左下の **RIG** をクリックします。表示されない場合は KKAPI (KK) / KKSAPI (KKS) を確認してください。 |
 | BepInEx Configuration Manager 導入時 | **F1** を押し、「関節パネルを表示」を検索します。 |
 
 ## はじめに
@@ -102,7 +107,7 @@ KK_JointRig はボーンとメッシュから関節の位置と周囲の形状�
 
 ## アンインストール
 
-本編とスタジオを終了し、`BepInEx/plugins/KK_JointRig/KK_JointRig.dll` を削除します。設定を残す場合は `BepInEx/config/kk.kneerig.cfg` を残してください。
+ゲームとスタジオを終了し、上の表にある該当の DLL を削除します。`BepInEx/config/kk.kneerig.cfg` を残すと設定を保持できます。
 
 ## ライセンス
 

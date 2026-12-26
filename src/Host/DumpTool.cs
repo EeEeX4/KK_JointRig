@@ -92,7 +92,7 @@ namespace KK_KneeRig
                 characters.Sort(CompareCharas);
 
                 StringBuilder sb = new StringBuilder(1024 * 256);
-                sb.AppendLine("# KK_JointRig Live Dump v2");
+                sb.AppendLine("# " + KneeRigPlugin.PluginName + " Live Dump v2");
                 sb.AppendLine("TIMESTAMP " + DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fff", CultureInfo.InvariantCulture));
                 sb.AppendLine("PLUGIN enabled=" + BoolStr(KneeRigPlugin.Enabled != null && KneeRigPlugin.Enabled.Value)
                     + JointFlags(KneeRigPlugin.GetEnabledRegions()));

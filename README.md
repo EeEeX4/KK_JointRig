@@ -1,14 +1,19 @@
-# KK_JointRig
+# KK_JointRig / KKS_JointRig
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Joint corrections for Koikatsu (KK)** · 1.0
+**Joint corrections for Koikatsu (KK) and Koikatsu Sunshine (KKS)** · 1.0.1
 
-[Download](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [Release notes](CHANGELOG.md) · [User guide](docs/1.0/Guide.en.txt) · [GPL-3.0](LICENSE)
+[Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [Release notes](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig shapes the contours around joints as a character moves. In a deep squat, it rounds the front of the knee while keeping the thigh and calf in contact behind it. It softens the hollow where the thigh meets the hip during a high leg lift and lets the collarbone follow a raised arm. Fitted clothing follows the body to reduce clipping at elbows and knees.
 
-Supports standard male and female characters in the **KK main game, character editor and Studio**. This build does not support Koikatsu Sunshine (KKS).
+Supports standard male and female characters in the main game, character editor and Studio. Install only the package for your game.
+
+| Game | Download | Guide | DLL |
+| --- | --- | --- | --- |
+| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [Guide](docs/1.0/Guide.en.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [Guide](docs/KKS/1.0/Guide.en.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![Front and back of the knee in a deep squat](docs/1.0/squat-grid40-en.png)
 
@@ -17,13 +22,13 @@ Supports standard male and female characters in the **KK main game, character ed
 ## Installation
 
 1. Install **BepInEx**. Save your scene and close the game, Studio and VR. If KK_JointRig is already installed, back up its DLL and configuration outside the plugins folder.
-2. Extract `KK_JointRig_1.0.zip`. Merge the `BepInEx` folder into the game folder alongside `Koikatu.exe`.
-3. Check for `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`. Keep only one active copy and avoid letting multiple plugins control the same joint.
+2. Merge the archive’s `BepInEx` folder into your game directory.
+3. Check the DLL path in the table above. Remove any old `KKS_KneeRig.dll` before installing KKS_JointRig. Keep one active copy per game.
 
 | Where | Open the panel |
 | --- | --- |
 | Main game or character editor | Press **Left Ctrl + K** |
-| Studio | Click **RIG** at the lower left. Check KKAPI if the button is missing. |
+| Studio | Click **RIG** at the lower left. Check KKAPI (KK) / KKSAPI (KKS) if the button is missing. |
 | BepInEx Configuration Manager | Press **F1** and search for **Show joint panel**. |
 
 ## Getting started
@@ -102,7 +107,7 @@ Click **Export dump** and reproduce the issue within 12 seconds. Click **Stop & 
 
 ## Uninstalling
 
-Close the game and Studio, then remove `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`. Keep `BepInEx/config/kk.kneerig.cfg` to retain your settings.
+Close the game and Studio, then remove the DLL listed above for your game. Keep `BepInEx/config/kk.kneerig.cfg` to retain your settings.
 
 ## License
 

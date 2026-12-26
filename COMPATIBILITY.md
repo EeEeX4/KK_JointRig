@@ -1,6 +1,6 @@
-# KK_JointRig 1.0 mesh compatibility guide
+# JointRig 1.0.1 mesh compatibility guide
 
-This guide covers plugins that modify skinned bodies or clothing in Koikatsu (KK) gameplay, the character editor, and Studio. The BepInEx plugin ID is `kk.kneerig`.
+This guide covers plugins that modify skinned bodies or clothing in Koikatsu (KK) and Koikatsu Sunshine (KKS). It applies to gameplay, the character editor and Studio. The BepInEx plugin ID is `kk.kneerig`.
 
 > **Track the outfit, the renderer binding, and your deformation separately.** A mesh swap can leave the outfit unchanged. A stable mesh reference can hide a new bone or BlendShape layout. A new copy can already contain your previous edit.
 
@@ -56,7 +56,7 @@ For a compression plugin, map garment points to the body in a common coordinate 
 
 ### BlendShape channels
 
-Use unique names. JointRig 1.0 uses names beginning with `KK_KneeRig_PSD_`, `KK_HipJCM_`, and `KK_AntiClip_`. Treat these as implementation details. If rebuilding a channel list, preserve other channels' names, frames, frame weights, position, normal and tangent deltas, and per-renderer weights including zeros.
+Use unique names. JointRig 1.0.1 uses names beginning with `KK_KneeRig_PSD_`, `KK_HipJCM_`, and `KK_AntiClip_`. Treat these as implementation details. If rebuilding a channel list, preserve other channels' names, frames, frame weights, position, normal and tangent deltas, and per-renderer weights including zeros.
 
 This C# example assumes that your plugin created `MyPlugin_Fit` with a full weight of 100 and that the validated source mesh is also the displayed mesh.
 
@@ -85,7 +85,7 @@ JointRig checks for external weight edits before uploading or restoring its work
 
 ## 5. Verify coexistence
 
-JointRig normally processes joints around `ExpressionBone.LateUpdate`. The main game has fallback paths. Studio Timeline can reapply corrections after a seek or stop. Version 1.0 exposes no public mesh-update completion event. Make repeated evaluations safe even within one frame.
+JointRig normally processes joints around `ExpressionBone.LateUpdate`. The main game has fallback paths. Studio Timeline can reapply corrections after a seek or stop. Version 1.0.1 exposes no public mesh-update completion event. Make repeated evaluations safe even within one frame.
 
 Use A for JointRig and B for your plugin. Compare the following cases against each plugin running alone.
 
@@ -103,7 +103,7 @@ Log both plugin versions, frame, character, outfit slot, SMR ID, old and new mes
 
 ## 6. Source map
 
-Search these symbols in `KK_JointRig_1.0_source.zip` from the [1.0 release](https://github.com/EeEeX4/KK_JointRig/releases/tag/v1.0). These are internal implementation references. Integration does not require calling them.
+Search these symbols in `JointRig_1.0.1_source.zip` from the [1.0.1 release](https://github.com/EeEeX4/KK_JointRig/releases/tag/v1.0.1). These are internal implementation references. Integration does not require calling them.
 
 | Concern | Source file | Search symbols |
 | --- | --- | --- |

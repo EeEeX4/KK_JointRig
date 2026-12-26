@@ -30,9 +30,9 @@ foreach ($r in $refs) {
 }
 
 $files = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src') -Recurse -File -Filter '*.cs' | Sort-Object FullName | ForEach-Object { $_.FullName })
-$out = Join-Path $PSScriptRoot 'bin\KKS_KneeRig.dll'
+$out = Join-Path $PSScriptRoot 'bin\KKS_JointRig.dll'
 [IO.Directory]::CreateDirectory((Split-Path -Parent $out)) | Out-Null
 $argRefs = @($refs | ForEach-Object { "-reference:$_" })
-& dotnet $csc -nologo -noconfig -target:library -langversion:4 -nostdlib+ -warnaserror+ -optimize+ -define:KKS "-out:$out" @argRefs @files
+& dotnet $csc -nologo -noconfig -target:library -langversion:4 -nostdlib+ -warnaserror+ -optimize+ -deterministic+ -define:KKS "-out:$out" @argRefs @files
 if ($LASTEXITCODE -ne 0) { throw "KKS compiler failed $LASTEXITCODE" }
 Get-FileHash -LiteralPath $out -Algorithm SHA256 | Format-List

@@ -1,14 +1,19 @@
-# KK_JointRig
+# KK_JointRig / KKS_JointRig
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Koikatsu (KK) 角色关节补正插件** · 1.0
+**Koikatsu（KK）与 Koikatsu Sunshine（KKS）角色关节补正插件** · 1.0.1
 
-[下载安装包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [发布说明](CHANGELOG.md) · [使用说明](使用说明.txt) · [GPL-3.0](LICENSE)
+[源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [发布说明](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲时让膝前保留弧度、膝窝贴合，抬腿时减轻臀腿交界的凹陷，抬臂时让锁骨和肩膀自然跟随。贴身衣物也会随动作调整，减少肘尖穿出袖子、膝盖穿出丝袜等问题。
 
-支持 **KK 主游戏、角色编辑器和工作室** 中的标准男女角色。本安装包不适用于 Koikatsu Sunshine（KKS）。
+支持两个游戏的主游戏、角色编辑器和工作室中的标准男女角色。请按游戏版本选择一个安装包。
+
+| 游戏 | 下载 | 使用说明 | DLL |
+| --- | --- | --- | --- |
+| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [使用说明](使用说明.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [使用说明](docs/KKS/1.0/使用说明.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![深蹲时的膝前弧度与膝窝贴合](docs/1.0/squat-grid40-en.png)
 
@@ -17,13 +22,13 @@ KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲�
 ## 安装
 
 1. 确认游戏已安装 **BepInEx**。保存场景并退出游戏、工作室和 VR。若已有 KK_JointRig，请先将原 DLL 和配置备份到插件目录之外。
-2. 下载并解压 `KK_JointRig_1.0.zip`，把其中的 `BepInEx` 文件夹合并到游戏根目录，与 `Koikatu.exe` 同级。
-3. 确认插件位于 `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`。只保留一份启用的 DLL，避免多个插件同时接管同一关节。
+2. 将压缩包中的 `BepInEx` 文件夹合并到游戏目录。
+3. 核对上表中的 DLL 路径。安装 KKS 版前请移出旧的 `KKS_KneeRig.dll`。每个游戏只保留一份启用的插件。
 
 | 使用环境 | 打开面板 |
 | --- | --- |
 | 主游戏、角色编辑器 | 按 **左 Ctrl + K** |
-| 工作室 | 点击左下角的 **RIG** 按钮。看不到按钮时请检查 KKAPI |
+| 工作室 | 点击左下角的 **RIG** 按钮。看不到按钮时请检查 KKAPI (KK) / KKSAPI (KKS) |
 | 已安装 BepInEx 配置管理器 | 按 **F1**，搜索“显示关节面板” |
 
 ## 第一次使用
@@ -102,7 +107,7 @@ KK_JointRig 先根据角色骨骼和网格确定关节的位置与周围形状�
 
 ## 卸载
 
-退出游戏和工作室后移除 `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`。如需保留设置，请保留 `BepInEx/config/kk.kneerig.cfg`。
+关闭游戏和工作室后，移除上表中对应游戏的 DLL。保留 `BepInEx/config/kk.kneerig.cfg` 即可保留设置。
 
 ## 开源协议
 

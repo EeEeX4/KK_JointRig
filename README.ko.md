@@ -1,14 +1,19 @@
-# KK_JointRig
+# KK_JointRig / KKS_JointRig
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
-**Koikatsu (KK) 관절 보정 플러그인** · 1.0
+**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.1
 
-[다운로드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0.zip) · [소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0/KK_JointRig_1.0_source.zip) · [릴리스 노트](CHANGELOG.md) · [사용 설명서](docs/1.0/사용설명서.ko.txt) · [GPL-3.0](LICENSE)
+[소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤곽을 다듬습니다. 깊이 앉을 때 무릎 앞쪽의 둥근 모양을 살리면서 오금에서 허벅지와 종아리가 맞닿도록 합니다. 다리를 높이 들면 엉덩이와 허벅지 사이가 움푹 파이는 현상을 줄이고, 팔을 들면 쇄골과 어깨가 자연스럽게 따라 움직입니다. 몸에 붙는 옷도 함께 조정해 팔꿈치가 소매를 뚫거나 무릎이 스타킹 밖으로 드러나는 현상을 줄입니다.
 
-**KK 본편, 캐릭터 에디터, 스튜디오**에서 기본 남녀 캐릭터를 지원합니다. 이 버전은 코이카츠 선샤인(KKS)을 지원하지 않습니다.
+두 게임의 본편, 캐릭터 에디터, 스튜디오에서 기본 남녀 캐릭터를 지원합니다. 사용하는 게임에 맞는 패키지 하나만 설치하세요.
+
+| 게임 | 다운로드 | 사용 설명서 | DLL |
+| --- | --- | --- | --- |
+| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [사용 설명서](docs/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [사용 설명서](docs/KKS/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![깊이 쪼그려 앉았을 때 무릎 앞쪽의 곡선과 오금의 밀착 상태](docs/1.0/squat-grid40-en.png)
 
@@ -17,13 +22,13 @@ KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤�
 ## 설치
 
 1. **BepInEx**가 설치되어 있는지 확인합니다. 장면을 저장한 뒤 본편, 스튜디오, VR을 종료합니다. KK_JointRig가 이미 설치되어 있다면 DLL과 설정 파일을 플러그인 폴더 밖에 백업합니다.
-2. `KK_JointRig_1.0.zip`의 압축을 풀고, 안에 있는 `BepInEx` 폴더를 `Koikatu.exe`와 같은 위치의 폴더에 병합합니다.
-3. `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`이 있는지 확인합니다. DLL은 하나만 활성화하고 여러 플러그인이 같은 관절을 동시에 제어하지 않도록 합니다.
+2. 압축 파일 안의 `BepInEx` 폴더를 게임 폴더에 병합합니다.
+3. 위 표에서 DLL 경로를 확인하세요. KKS 버전을 설치하기 전에 기존 `KKS_KneeRig.dll`을 옮기고 게임마다 DLL 하나만 활성화하세요.
 
 | 사용 환경 | 패널 열기 |
 | --- | --- |
 | 본편 및 캐릭터 에디터 | **왼쪽 Ctrl + K**를 누릅니다. |
-| 스튜디오 | 왼쪽 아래의 **RIG**를 클릭합니다. 버튼이 보이지 않으면 KKAPI를 확인하세요. |
+| 스튜디오 | 왼쪽 아래의 **RIG**를 클릭합니다. 버튼이 보이지 않으면 KKAPI (KK) / KKSAPI (KKS)를 확인하세요. |
 | BepInEx Configuration Manager 설치 시 | **F1**을 누르고 ‘관절 패널 표시’를 검색합니다. |
 
 ## 처음 사용하기
@@ -102,7 +107,7 @@ KK_JointRig는 뼈대와 메시를 읽어 관절 위치와 주변 형태를 파�
 
 ## 삭제
 
-게임과 스튜디오를 종료한 뒤 `BepInEx/plugins/KK_JointRig/KK_JointRig.dll`을 삭제합니다. 설정을 유지하려면 `BepInEx/config/kk.kneerig.cfg`를 남겨 두세요.
+게임과 스튜디오를 종료하고 위 표에서 해당 게임의 DLL을 삭제하세요. `BepInEx/config/kk.kneerig.cfg` 파일을 남겨 두면 설정이 유지됩니다.
 
 ## 라이선스
 

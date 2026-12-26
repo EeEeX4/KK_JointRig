@@ -8,27 +8,30 @@ using UnityEngine;
 
 namespace KK_KneeRig
 {
-#if KKS
-    [BepInPlugin(Guid, "KKS KneeRig", "1.0.0")]
+    [BepInPlugin(Guid, PluginName, PluginVersion)]
     [BepInDependency("marco.kkapi", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("KKABMX.Core", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.koikatumanager.thighphysicscontroller", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInProcess("CharaStudio.exe")]
+#if KKS
     [BepInProcess("KoikatsuSunshine.exe")]
     [BepInProcess("KoikatsuSunshine_VR.exe")]
     [BepInProcess("VRTheater.exe")]
 #else
-    [BepInPlugin(Guid, "KK_JointRig", "1.0.0")]
-    [BepInDependency("marco.kkapi", BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency("KKABMX.Core", BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency("codex.koikatumanager.thighphysicscontroller", BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInProcess("CharaStudio.exe")]
     [BepInProcess("Koikatu.exe")]
     [BepInProcess("KoikatuVR.exe")]
 #endif
     public partial class KneeRigPlugin : BaseUnityPlugin
     {
         public const string Guid = "kk.kneerig";
+        internal const string PluginVersion = "1.0.1";
+#if KKS
+        internal const string PluginName = "KKS_JointRig";
+        internal const string ApiName = "KKSAPI";
+#else
+        internal const string PluginName = "KK_JointRig";
+        internal const string ApiName = "KKAPI";
+#endif
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Enabled;
@@ -246,19 +249,15 @@ namespace KK_KneeRig
 
             try
             {
-                DiagPath = Path.Combine(Paths.BepInExRootPath, "KK_JointRig.log");
-                File.WriteAllText(DiagPath, "=== KK_JointRig diag ===" + "\r\n");
+                DiagPath = Path.Combine(Paths.BepInExRootPath, PluginName + ".log");
+                File.WriteAllText(DiagPath, "=== " + PluginName + " diag ===" + "\r\n");
             }
             catch (Exception)
             {
                 DiagPath = null;
             }
 
-#if KKS
-            Log.LogInfo("KKS KneeRig 1.0");
-#else
-            Log.LogInfo("KK_JointRig 1.0");
-#endif
+            Log.LogInfo(PluginName + " " + PluginVersion);
             try
             {
                 Harmony harmony = new Harmony(Guid);

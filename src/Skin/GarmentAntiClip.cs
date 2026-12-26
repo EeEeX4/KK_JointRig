@@ -141,6 +141,13 @@ namespace KK_KneeRig
                 crotchGain, legGain, elbowGain);
         }
 
+        // The outer elbow stretches the sleeve well before a right angle.
+        // Ramp up with flexion while keeping the straight and deep-bend limits.
+        private static float ElbowClearance(float flex)
+        {
+            return Smooth01((flex - 15f) / 75f);
+        }
+
         internal void ApplyWeightsOnly(RigRegions regions, float hipFlexL, float hipFlexR,
             float kneeFlexL, float kneeFlexR, float elbFlexL, float elbFlexR,
             float crotchGain, float legGain, float elbowGain)
@@ -157,8 +164,8 @@ namespace KK_KneeRig
             float wCrotchR = (regions & RigRegions.HipR) != 0 ? 100f * crotchNorm * Mathf.Max(rawCrotchR, 0.45f * rawCrotchL) : 0f;
             float wKneeL = (regions & RigRegions.KneeL) != 0 ? 100f * legNorm * Smooth01((kneeFlexL - 65f) / 65f) : 0f;
             float wKneeR = (regions & RigRegions.KneeR) != 0 ? 100f * legNorm * Smooth01((kneeFlexR - 65f) / 65f) : 0f;
-            float wElbowL = (regions & RigRegions.ArmL) != 0 ? 100f * elbNorm * Smooth01((elbFlexL - 90f) / 60f) : 0f;
-            float wElbowR = (regions & RigRegions.ArmR) != 0 ? 100f * elbNorm * Smooth01((elbFlexR - 90f) / 60f) : 0f;
+            float wElbowL = (regions & RigRegions.ArmL) != 0 ? 100f * elbNorm * ElbowClearance(elbFlexL) : 0f;
+            float wElbowR = (regions & RigRegions.ArmR) != 0 ? 100f * elbNorm * ElbowClearance(elbFlexR) : 0f;
 
             for (int i = 0; i < _entries.Count; i++)
             {
@@ -350,8 +357,8 @@ namespace KK_KneeRig
                     bool knees = TryBakeKnee(mesh, bp, calfL, thighL, normals, map.L, BsKneeL, out idx);
                     knees |= TryBakeKnee(mesh, bp, calfR, thighR, normals, map.R, BsKneeR, out idx);
                     if (knees) kneeCount++;
-                    bool elbows = TryBakeElbow(mesh, bp, faL, armL, normals, map.ArmL, BsElbowL, out idx);
-                    elbows |= TryBakeElbow(mesh, bp, faR, armR, normals, map.ArmR, BsElbowR, out idx);
+                    bool elbows = TryBakeElbow(mesh, bp, faL, armL, map.ArmL, BsElbowL, out idx);
+                    elbows |= TryBakeElbow(mesh, bp, faR, armR, map.ArmR, BsElbowR, out idx);
                     if (elbows) elbowCount++;
                 }
                 finally
@@ -636,7 +643,7 @@ namespace KK_KneeRig
             return idx >= 0;
         }
 
-        private static bool TryBakeElbow(Mesh mesh, Matrix4x4[] bp, int faIdx, int armIdx, Vector3[] normals,
+        private static bool TryBakeElbow(Mesh mesh, Matrix4x4[] bp, int faIdx, int armIdx,
             ArmSideMap side, string bsName, out int idx)
         {
             idx = mesh.GetBlendShapeIndex(bsName);
@@ -646,7 +653,7 @@ namespace KK_KneeRig
 
             Vector3[] verts = MeshSource.GetOrigVertices(mesh);
             if (verts == null) verts = mesh.vertices;
-            if (verts == null || verts.Length != normals.Length) return false;
+            if (verts == null || verts.Length != mesh.vertexCount) return false;
 
             Quaternion qFrame = HcMath.MatrixRotation(bp[armIdx]);
             Vector3 eOrig = HcMath.Inverse(bp[faIdx]).MultiplyPoint3x4(Vector3.zero);
@@ -682,19 +689,12 @@ namespace KK_KneeRig
                 float w = wX * wY * wZ;
                 if (w <= 1e-4f) continue;
 
-                Vector3 nLoc = qFrame * normals[v];
-                Vector3 rad = new Vector3(0f, p.y, p.z);
-                float rLen = rad.magnitude;
-                if (rLen > 1e-5f) rad /= rLen;
-                else rad = Vector3.back;
-
-                if (Vector3.Dot(nLoc, rad) < 0f) nLoc = -nLoc;
-                Vector3 dirLoc = 0.70f * nLoc + 0.30f * rad;
-                float dLen = dirLoc.magnitude;
-                if (dLen > 1e-5f) dirLoc /= dLen;
-                else dirLoc = rad;
-
-                delta[v] = (Quaternion.Inverse(qFrame) * dirLoc) * (w * pushM);
+                // Split vertices on a hard fold may have different normals.
+                // Use bind position alone so both sides of the seam move together.
+                Vector3 radial = new Vector3(0f, p.y, p.z);
+                float radius = radial.magnitude;
+                if (radius < 1e-5f) continue;
+                delta[v] = (Quaternion.Inverse(qFrame) * radial) * (w * pushM / radius);
                 hits++;
             }
 

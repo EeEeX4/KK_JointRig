@@ -93,7 +93,7 @@ namespace KK_KneeRig
 
         private void DrawPanelHeader()
         {
-            GUI.Label(new Rect(11f, 4f, 92f, 30f), "KK_JointRig 1.0", _titleStyle);
+            GUI.Label(new Rect(11f, 4f, 92f, 30f), PluginName + "\n" + PluginVersion, _titleStyle);
             Color bg = GUI.backgroundColor;
             bool enabledBefore = GUI.enabled;
             GUI.backgroundColor = new Color(0.23f, 0.32f, 0.42f);
@@ -178,7 +178,9 @@ namespace KK_KneeRig
                 _titleStyle = new GUIStyle(GUI.skin.label);
                 _titleStyle.alignment = TextAnchor.MiddleLeft;
                 _titleStyle.fontStyle = FontStyle.Bold;
-                _titleStyle.fontSize = 12;
+                _titleStyle.fontSize = 11;
+                _titleStyle.padding = new RectOffset(0, 0, 0, 0);
+                _titleStyle.wordWrap = false;
                 _titleStyle.normal.textColor = new Color(0.55f, 0.95f, 0.88f);
             }
             if (_jointBtnStyle == null)

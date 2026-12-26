@@ -3,8 +3,8 @@ using System.Globalization;
 using BepInEx.Configuration;
 using UnityEngine;
 
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion(KK_KneeRig.KneeRigPlugin.PluginVersion + ".0")]
+[assembly: System.Reflection.AssemblyFileVersion(KK_KneeRig.KneeRigPlugin.PluginVersion + ".0")]
 
 namespace KK_KneeRig
 {
@@ -177,7 +177,7 @@ namespace KK_KneeRig
                 _titleStyle.font = _smallLabelStyle.font = _jointBtnStyle.font = _headBadgeStyle.font =
                     _foldStyle.font = _toggleStyle.font = _sliderLabel.font = _statusStyle.font = _panelFont;
             }
-            catch (Exception ex) { Log.LogWarning("KK_JointRig font fallback: " + ex.Message); }
+            catch (Exception ex) { Log.LogWarning(PluginName + " font fallback: " + ex.Message); }
         }
 
         private static string Tr(Msg id)
@@ -314,12 +314,12 @@ namespace KK_KneeRig
             { "修正已关闭", "Off", "無効", "꺼짐" }, // Inactive
             { "等待蒙皮绑定", "Binding", "バインド待ち", "바인딩 대기" }, // Waiting
             { "尚未就绪", "Not ready", "準備中", "준비 중" }, // NotReady
-            { "插件已关闭，图中保留原有设置", "KK_JointRig is off. Your settings are saved.", "停止中です。各部位の設定は保持されます", "플러그인이 꺼져도 부위별 설정은 유지됩니다" }, // DisabledHint
+            { "插件已关闭，图中保留原有设置", PluginName + " is off. Your settings are saved.", "停止中です。各部位の設定は保持されます", "플러그인이 꺼져도 부위별 설정은 유지됩니다" }, // DisabledHint
             { "由上方目标和下方部位开关控制", "Choose a target, then select joints below.", "対象を選び、下の図で部位を切り替えます", "대상을 선택한 후 아래에서 부위를 설정하세요" }, // TargetHint
             { "各角色膝盖状态不同，请在作用对象中选择角色", "Knee settings vary. Select a character.", "膝の状態が異なります。対象を選んでください", "무릎 상태가 다릅니다. 캐릭터를 선택하세요" }, // Mixed
             { "ABMX 接口不可用，骨骼修正已暂停", "ABMX unavailable. Bone corrections paused.", "ABMX に接続できないため骨補正を一時停止中です", "ABMX를 사용할 수 없어 뼈 보정을 일시 중지했습니다" }, // Abmx
             { "双膝补正已生效", "Both knee corrections are active.", "両膝の補正が有効です", "양쪽 무릎 보정이 적용 중입니다" }, // BothActive
-            { "插件中的双膝修正已关闭", "Both knees are off in KK_JointRig.", "両膝の補正はオフです", "양쪽 무릎 보정이 꺼져 있습니다" }, // BothDisabled
+            { "插件中的双膝修正已关闭", "Both knees are off in " + PluginName + ".", "両膝の補正はオフです", "양쪽 무릎 보정이 꺼져 있습니다" }, // BothDisabled
             { "双膝正在等待身体蒙皮绑定", "Waiting for both knees to bind.", "両膝のバインドを待っています", "양쪽 무릎 바인딩 대기 중" }, // BothWaiting
             { "左膝", "L knee ", "左膝 ", "왼쪽 무릎 " }, // LeftState
             { "  ·  右膝", "  ·  R knee ", "  ·  右膝 ", "  ·  오른쪽 무릎 " }, // RightState
@@ -380,7 +380,7 @@ namespace KK_KneeRig
             { "游戏及角色编辑器中显示或隐藏菜单。默认左 Ctrl + K，工作室仍用 RIG。", "Toggle the panel in game and in the character editor. Default is Left Ctrl + K. Use RIG in Studio.", "ゲームとキャラメイクでパネルを表示・非表示にします。既定は左 Ctrl + K。スタジオでは RIG を使います。", "게임과 캐릭터 에디터에서 패널을 열거나 닫습니다. 기본값은 왼쪽 Ctrl + K입니다. 스튜디오에서는 RIG를 사용하세요." }, // ShortcutTip
             { "面板缩放", "Panel scale", "パネルの倍率", "패널 크기" }, // ScaleCfg
             { "标题栏可调至 70%–200%，点击百分比恢复 100%。", "Use the title bar to set 70–200%. Click the percentage to reset to 100%.", "タイトルバーで70～200%に調整できます。倍率を押すと100%に戻ります。", "제목 표시줄에서 70~200%로 조절하세요. 백분율을 누르면 100%로 돌아갑니다." }, // ScaleTip
-            { "未找到 KKAPI 工作室工具栏，请通过 F1 设置打开关节面板。", "KKAPI toolbar unavailable. Open the panel in F1 settings.", "KKAPI ツールバーが見つかりません。F1 の設定でパネルを開いてください。", "KKAPI 도구 모음을 찾을 수 없습니다. F1 설정에서 패널을 여세요." }, // Toolbar
+            { "未找到 " + ApiName + " 工作室工具栏，请通过 F1 设置打开关节面板。", ApiName + " toolbar unavailable. Open the panel in F1 settings.", ApiName + " ツールバーが見つかりません。F1 の設定でパネルを開いてください。", ApiName + " 도구 모음을 찾을 수 없습니다. F1 설정에서 패널을 여세요." }, // Toolbar
             { "工作室按钮注册失败，可通过 F1 设置打开关节面板。 ", "RIG button unavailable. Open the panel in F1 settings. ", "RIG ボタンを登録できません。F1 の設定でパネルを開いてください。 ", "RIG 버튼을 등록할 수 없습니다. F1 설정에서 패널을 여세요. " }, // ToolbarFailed
             { "滑条设置保存失败，将重试 ", "Could not save slider settings. Retrying. ", "スライダー設定を保存できません。再試行します。 ", "슬라이더 설정을 저장하지 못했습니다. 다시 시도합니다. " }, // SliderError
             { "左右侧默认设置。", "Default side selection.", "左右の初期設定。", "기본 좌우 설정입니다." }, // SideCfg

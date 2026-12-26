@@ -1,4 +1,42 @@
-# KK_JointRig
+# JointRig
+
+## 1.0.1 · KK & KKS
+
+### English
+
+JointRig 1.0.1 supports Koikatsu (KK) and Koikatsu Sunshine (KKS). Download **one** package for your game.
+
+- **KK** — [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip)
+- **KKS** — [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip)
+
+#### Changes
+
+- Added a dedicated KKS build with the same joint corrections and controls as KK.
+- Sleeves now expand gradually as the elbow bends, reducing clipping around the elbow tip at moderate angles. Straight arms receive no extra expansion.
+- Corrected a gap that could open along sharp sleeve folds during deep bends. Overlapping vertices at a seam now move together.
+
+#### Installation
+
+Save your work and close the game, Studio and VR. Back up the previous DLL and configuration, then merge the package’s `BepInEx` folder into the game directory. Keep `BepInEx/config/kk.kneerig.cfg`. If you used the KKS test build, remove any old `KKS_KneeRig.dll` from the plugins folder. Keep one active JointRig DLL per game.
+
+### 中文
+
+JointRig 1.0.1 支持 Koikatsu（KK）和 Koikatsu Sunshine（KKS）。请按游戏版本选择一个安装包。
+
+- **KK** — [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip)
+- **KKS** — [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip)
+
+#### 更新内容
+
+- 新增 KKS 专用版本，关节补正功能和操作方式与 KK 一致。
+- 调整袖子防穿模的生效时机。屈肘时袖子逐渐向外撑开，减少中等弯曲角度下肘尖露肤的问题。手臂伸直时不额外撑开袖子。
+- 修复深度屈肘时部分衣袖褶皱处出现细缝的问题。现在接缝两侧位置相同的顶点会一起移动。
+
+#### 安装与升级
+
+保存当前进度，关闭游戏、工作室和 VR。备份旧版 DLL 和配置后，将安装包内的 `BepInEx` 文件夹合并到游戏目录。保留原配置 `BepInEx/config/kk.kneerig.cfg`。使用过 KKS 测试版的用户请移出旧的 `KKS_KneeRig.dll`，每个游戏只保留一个启用的 JointRig 插件。
+
+---
 
 ## 1.0 · Koikatsu (KK)
 

@@ -1,4 +1,4 @@
-"""Package the built KK_JointRig DLL and four localized quick guides."""
+"""Package the built KK_JointRig or KKS_JointRig DLL and four localized quick guides."""
 import argparse
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -12,16 +12,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--diagnostics", type=Path, help="Optional detailed Dump guide")
+    parser.add_argument("--kks", action="store_true", help="Package Koikatsu Sunshine with KKS-specific installation notes")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".zip":
         parser.error("Output must be a .zip file")
 
+    name = "KKS_JointRig" if args.kks else "KK_JointRig"
+    guide_dir = ROOT / ("docs/KKS/1.0" if args.kks else "docs/1.0")
+    chinese_dir = guide_dir if args.kks else ROOT
     files = {
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
-        "BepInEx/plugins/KK_JointRig/KK_JointRig.dll": (ROOT / "bin/KK_JointRig.dll").read_bytes()
+        f"BepInEx/plugins/{name}/{name}.dll": (ROOT / "bin" / f"{name}.dll").read_bytes()
     }
-    for guide in [ROOT / "使用说明.txt", ROOT / "docs/1.0/Guide.en.txt",
-                  ROOT / "docs/1.0/ガイド.ja.txt", ROOT / "docs/1.0/사용설명서.ko.txt"]:
+    for guide in [chinese_dir / "使用说明.txt", guide_dir / "Guide.en.txt",
+                  guide_dir / "ガイド.ja.txt", guide_dir / "사용설명서.ko.txt"]:
         contents = guide.read_text(encoding="utf-8-sig")
         if not contents.strip():
             parser.error("Empty guide: " + guide.name)
