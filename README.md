@@ -107,3 +107,7 @@ Close the game and Studio, then remove `BepInEx/plugins/KK_JointRig/KK_JointRig.
 ## License
 
 The KK_JointRig plugin code is licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only). Third-party assets remain subject to their respective licenses.
+
+## For plugin developers
+
+If your plugin modifies body or clothing meshes, see the [mesh compatibility guide (English)](COMPATIBILITY.md).
