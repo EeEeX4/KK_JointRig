@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
-**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.1
+**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.2
 
-[소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤곽을 다듬습니다. 깊이 앉을 때 무릎 앞쪽의 둥근 모양을 살리면서 오금에서 허벅지와 종아리가 맞닿도록 합니다. 다리를 높이 들면 엉덩이와 허벅지 사이가 움푹 파이는 현상을 줄이고, 팔을 들면 쇄골과 어깨가 자연스럽게 따라 움직입니다. 몸에 붙는 옷도 함께 조정해 팔꿈치가 소매를 뚫거나 무릎이 스타킹 밖으로 드러나는 현상을 줄입니다.
 
@@ -12,8 +12,8 @@ KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤�
 
 | 게임 | 다운로드 | 사용 설명서 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [사용 설명서](docs/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [사용 설명서](docs/KKS/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [사용 설명서](docs/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [사용 설명서](docs/KKS/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![깊이 쪼그려 앉았을 때 무릎 앞쪽의 곡선과 오금의 밀착 상태](docs/1.0/squat-grid40-en.png)
 
@@ -104,6 +104,8 @@ KK_JointRig는 뼈대와 메시를 읽어 관절 위치와 주변 형태를 파�
 무릎을 깊게 굽히거나 다리를 크게 벌리거나 옷을 여러 겹 입으면 접힘, 갑작스러운 움직임 또는 관통이 남을 수 있습니다. 실행 환경, 체형, 재현 절차와 함께 같은 포즈에서 보정을 켜고 끈 비교 이미지를 첨부해 주세요. 동작 중 발생하는 문제에는 짧은 영상도 도움이 됩니다.
 
 ‘덤프 내보내기’를 누른 뒤 12초 안에 문제를 재현하세요. ‘중지 및 저장’을 누르면 일찍 종료할 수 있습니다. 파일은 게임 폴더 안의 `dump` 폴더에 저장됩니다. 공유하기 전에 캐릭터 이름, 플러그인 목록과 메시 정보를 확인하세요.
+
+패널에서 내보내는 동안에만 대상 캐릭터의 메시 교체를 추적합니다. 먼저 내보내기를 시작한 후 문제를 재현하세요. `MESH_WRITE`를 검색하면 메시를 직접 할당한 어셈블리와 메서드를 확인할 수 있습니다. Unknown은 근거가 부족하다는 뜻입니다. 일반 스냅샷과 이전 기록으로는 과거의 변경 주체를 확인할 수 없습니다.
 
 ## 삭제
 

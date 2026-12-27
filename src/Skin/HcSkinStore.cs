@@ -650,13 +650,18 @@ namespace KK_KneeRig
             return null;
         }
 
-        // Only a previous live lease on this renderer can identify a sleeve
+        // Only a previous live lease on this renderer can identify a garment
         // copy. Never infer ownership from KB names or vertex count alone.
-        private static bool HasElbowLease(MeshRecord rec)
+        private static bool HasLimbLease(MeshRecord rec, string leftKey, string rightKey)
         {
-            RegionSlot left = rec.FindSlot("ElbowL");
-            RegionSlot right = rec.FindSlot("ElbowR");
+            RegionSlot left = rec.FindSlot(leftKey);
+            RegionSlot right = rec.FindSlot(rightKey);
             return (left != null && left.Edit != null) || (right != null && right.Edit != null);
+        }
+
+        private static bool HasHosieryLease(MeshRecord rec)
+        {
+            return IsHosiery(rec.Smr) && HasLimbLease(rec, "KneeL", "KneeR");
         }
 
         // An editor may copy the live skin, including our generated slots.
@@ -671,7 +676,9 @@ namespace KK_KneeRig
                 || !SameBoneOrder(rec.CurrentBones, smr.bones)) return;
 
             bool body = string.Equals(smr.name, "o_body_a", StringComparison.OrdinalIgnoreCase);
-            if (!body && (!HasElbowLease(rec) || copy.vertexCount != rec.StockWeights.Length)) return;
+            bool hosiery = !body && HasHosieryLease(rec);
+            if (!body && (copy.vertexCount != rec.StockWeights.Length
+                || (!hosiery && !HasLimbLease(rec, "ElbowL", "ElbowR")))) return;
             copy.GetBindposes(_bindposeScratch);
             if (ReadNativeRows(copy) != copy.vertexCount) return;
             BoneWeight[] restore = null;
@@ -682,15 +689,18 @@ namespace KK_KneeRig
             }
             else
             {
-                // Keep topology changes and renderer-only repair body-specific.
-                if (!body) return;
-                // New topology with a clean skin but stale appended renderer
-                // slots: fix the renderer alone. Never transfer weights by index.
+                // Swapping back to the original hosiery mesh leaves our appended
+                // slots on the renderer. Require the old stock rows in this case.
+                // Only the body can change topology. Never copy weights by index.
+                if (!body && !hosiery) return;
                 if (rec.CurrentBones.Length <= rec.StockBones.Length
                     || !BindposesMatch(rec.StockBindposes)) return;
                 for (int i = 0; i < rec.StockBones.Length; i++)
                     if (rec.CurrentBones[i] != rec.StockBones[i]) return;
                 if (!AreReadRowsStock(rec)) return;
+                if (hosiery)
+                    for (int i = 0; i < _liveRows.Count; i++)
+                        if (!SameRow(_liveRows[i], rec.StockWeights[i])) return;
             }
 
             // A new, even inactive, renderer may also have acquired this copy.
@@ -931,7 +941,8 @@ namespace KK_KneeRig
                 foreach (MeshRecord record in _meshRecords.Values)
                 {
                     if (record.Smr != smr || record.Mesh == mesh) continue;
-                    if (HasElbowLease(record) || string.Equals(smr.name, "o_body_a", StringComparison.OrdinalIgnoreCase))
+                    if (HasLimbLease(record, "ElbowL", "ElbowR") || HasHosieryLease(record)
+                        || string.Equals(smr.name, "o_body_a", StringComparison.OrdinalIgnoreCase))
                         previous = record;
                     break;
                 }

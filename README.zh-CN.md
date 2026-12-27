@@ -2,9 +2,9 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Koikatsu（KK）与 Koikatsu Sunshine（KKS）角色关节补正插件** · 1.0.1
+**Koikatsu（KK）与 Koikatsu Sunshine（KKS）角色关节补正插件** · 1.0.2
 
-[源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [发布说明](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [发布说明](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲时让膝前保留弧度、膝窝贴合，抬腿时减轻臀腿交界的凹陷，抬臂时让锁骨和肩膀自然跟随。贴身衣物也会随动作调整，减少肘尖穿出袖子、膝盖穿出丝袜等问题。
 
@@ -12,8 +12,8 @@ KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲�
 
 | 游戏 | 下载 | 使用说明 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [使用说明](使用说明.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [使用说明](docs/KKS/1.0/使用说明.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [使用说明](使用说明.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [使用说明](docs/KKS/1.0/使用说明.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![深蹲时的膝前弧度与膝窝贴合](docs/1.0/squat-grid40-en.png)
 
@@ -104,6 +104,8 @@ KK_JointRig 先根据角色骨骼和网格确定关节的位置与周围形状�
 极端屈膝、大幅外展或多层服装仍可能出现折痕、跳动或穿模。如果可以复现，请附上运行环境、角色体型、触发步骤，以及同一姿势下开关补正的对比图。动态问题最好附一段短视频。
 
 需要记录动作时，点击“导出 Dump”，在 12 秒内复现问题，或点击“停止并保存”提前结束。文件保存在游戏根目录的 `dump` 文件夹。分享前请检查其中的角色名、插件列表和网格信息。
+
+面板导出期间会临时追踪目标角色的网格替换。请先开始导出，再执行可疑操作。搜索 `MESH_WRITE` 可查看直接写入的插件程序集和方法。Unknown 表示证据不足。普通快照和先前的历史记录无法补查写入者。
 
 ## 卸载
 

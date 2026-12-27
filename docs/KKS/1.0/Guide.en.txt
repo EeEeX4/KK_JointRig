@@ -1,4 +1,4 @@
-KKS_JointRig 1.0.1  |  English
+KKS_JointRig 1.0.2  |  English
 For Koikatsu Sunshine (KKS) only. Works in the main game, character editor and Studio.
 KKS_JointRig detects standard KKS male and female rigs automatically. No extra setup is needed.
 
@@ -39,5 +39,7 @@ Turn on “Reduce clothing clipping” to show three sliders, each ranging from 
 
 Limits and feedback
 Deep knee bends, high leg lifts out to the side and layered outfits can still cause creases or clipping. For sudden knee movement, include a short video. Click “Export dump” and reproduce the issue within 12 seconds. “Stop & save” ends the recording early. Find the file in the dump folder under the game folder or click “Copy path”. Review character names, plugin lists and mesh data before sharing. Include the game mode, body shape and steps to reproduce.
+
+Panel exports temporarily track mesh replacements on the selected character. Start the export before reproducing the issue. Search for MESH_WRITE to find the assembly and method that assigned the mesh. Unknown means there is insufficient evidence. Snapshots and earlier history cannot identify past writers.
 
 To uninstall, close the game and Studio and remove the DLL. The settings file is BepInEx/config/kk.kneerig.cfg.

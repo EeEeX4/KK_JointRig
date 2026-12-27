@@ -1,4 +1,4 @@
-# JointRig 1.0.1 mesh compatibility guide
+# JointRig 1.0.2 mesh compatibility guide
 
 This guide covers plugins that modify skinned bodies or clothing in Koikatsu (KK) and Koikatsu Sunshine (KKS). It applies to gameplay, the character editor and Studio. The BepInEx plugin ID is `kk.kneerig`.
 
@@ -56,7 +56,7 @@ For a compression plugin, map garment points to the body in a common coordinate 
 
 ### BlendShape channels
 
-Use unique names. JointRig 1.0.1 uses names beginning with `KK_KneeRig_PSD_`, `KK_HipJCM_`, and `KK_AntiClip_`. Treat these as implementation details. If rebuilding a channel list, preserve other channels' names, frames, frame weights, position, normal and tangent deltas, and per-renderer weights including zeros.
+Use unique names. JointRig 1.0.2 uses names beginning with `KK_KneeRig_PSD_`, `KK_HipJCM_`, and `KK_AntiClip_`. Treat these as implementation details. If rebuilding a channel list, preserve other channels' names, frames, frame weights, position, normal and tangent deltas, and per-renderer weights including zeros.
 
 This C# example assumes that your plugin created `MyPlugin_Fit` with a full weight of 100 and that the validated source mesh is also the displayed mesh.
 
@@ -85,7 +85,7 @@ JointRig checks for external weight edits before uploading or restoring its work
 
 ## 5. Verify coexistence
 
-JointRig normally processes joints around `ExpressionBone.LateUpdate`. The main game has fallback paths. Studio Timeline can reapply corrections after a seek or stop. Version 1.0.1 exposes no public mesh-update completion event. Make repeated evaluations safe even within one frame.
+JointRig normally processes joints around `ExpressionBone.LateUpdate`. The main game has fallback paths. Studio Timeline can reapply corrections after a seek or stop. Version 1.0.2 exposes no public mesh-update completion event. Make repeated evaluations safe even within one frame.
 
 Use A for JointRig and B for your plugin. Compare the following cases against each plugin running alone.
 
@@ -101,9 +101,11 @@ For hip issues, vary one control at a time. Set **Hip contour** to zero to disab
 
 Log both plugin versions, frame, character, outfit slot, SMR ID, old and new mesh IDs, relevant channel names and weights, and the reason a baseline was retained or rebuilt. Use **Export dump** to capture a reproduction. Review character names, plugin lists, and mesh data before sharing.
 
+During a panel recording, search for `MESH_WRITE` to find observed direct assignments to `SkinnedMeshRenderer.sharedMesh`. The assembly and method identify the immediate writer. A write alone does not establish the cause of a problem. Reflection, native calls and edits to the contents of an existing mesh can go unrecorded.
+
 ## 6. Source map
 
-Search these symbols in `JointRig_1.0.1_source.zip` from the [1.0.1 release](https://github.com/EeEeX4/KK_JointRig/releases/tag/v1.0.1). These are internal implementation references. Integration does not require calling them.
+Search these symbols in `JointRig_1.0.2_source.zip` from the [1.0.2 release](https://github.com/EeEeX4/KK_JointRig/releases/tag/v1.0.2). These are internal implementation references. Integration does not require calling them.
 
 | Concern | Source file | Search symbols |
 | --- | --- | --- |
@@ -118,3 +120,5 @@ Search these symbols in `JointRig_1.0.1_source.zip` from the [1.0.1 release](htt
 | Joint release | `src/Runtime/Lifetime.cs` | `ReleaseRegions` |
 | Update hooks | `src/Host/Plugin.cs` | `PatchLateUpdate`, `PatchChaControlLateUpdateForce` |
 | Pose evaluation | `src/Runtime/FramePipeline.cs` | `Commit`, `ReapplyAfterTimeline` |
+| Stocking mesh replacement | `src/Skin/HcSkinStore.cs` | `HasHosieryLease`, `RestoreSkinCopy` |
+| Diagnostic tracking | `src/Diagnostics/MeshWriterTrace.cs` | `AttachMeshWriters`, `DetachMeshWriters` |

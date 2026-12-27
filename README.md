@@ -2,9 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Joint corrections for Koikatsu (KK) and Koikatsu Sunshine (KKS)** · 1.0.1
+**Joint corrections for Koikatsu (KK) and Koikatsu Sunshine (KKS)** · 1.0.2
 
-[Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [Release notes](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [Release notes](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig shapes the contours around joints as a character moves. In a deep squat, it rounds the front of the knee while keeping the thigh and calf in contact behind it. It softens the hollow where the thigh meets the hip during a high leg lift and lets the collarbone follow a raised arm. Fitted clothing follows the body to reduce clipping at elbows and knees.
 
@@ -12,8 +12,8 @@ Supports standard male and female characters in the main game, character editor 
 
 | Game | Download | Guide | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [Guide](docs/1.0/Guide.en.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [Guide](docs/KKS/1.0/Guide.en.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [Guide](docs/1.0/Guide.en.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [Guide](docs/KKS/1.0/Guide.en.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![Front and back of the knee in a deep squat](docs/1.0/squat-grid40-en.png)
 
@@ -104,6 +104,8 @@ Enable **Reduce clothing clipping** and the corresponding joint on the affected 
 Deep knee bends, wide leg spreads and layered clothing can still cause creases, sudden movement or clipping. Please include your setup, body proportions, reproduction steps and matching screenshots with corrections on and off. A short video helps with motion issues.
 
 Click **Export dump** and reproduce the issue within 12 seconds. Click **Stop & save** to finish early. Files go into the `dump` folder in the game directory. Check character names, plugin lists and mesh data before sharing.
+
+Panel exports temporarily track mesh replacements on the selected character. Start the export before reproducing the issue. Search for `MESH_WRITE` to find the assembly and method that assigned the mesh. Unknown means there is insufficient evidence. Snapshots and earlier history cannot identify past writers.
 
 ## Uninstalling
 

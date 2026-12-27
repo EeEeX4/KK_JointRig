@@ -88,7 +88,7 @@ namespace KK_KneeRig
     }
 
     // Created exclusively by the panel. No idle update, global setter patch or retained scene references.
-    internal sealed class DeepTrace
+    internal sealed partial class DeepTrace
     {
         private const string Owner = "kk.kneerig.dump.scopes";
         private const int MaxEvents = 512, MaxGroups = 2048;
@@ -171,6 +171,8 @@ namespace KK_KneeRig
                 }
                 catch (Exception e) { Failure("resolve", e); }
             }
+            try { AttachMeshWriters(); }
+            catch (Exception e) { Failure("mesh-writers", e); }
             _active = this;
         }
 
@@ -197,6 +199,7 @@ namespace KK_KneeRig
         internal void Detach()
         {
             if (_active == this) _active = null;
+            DetachMeshWriters();
             foreach (var entry in _methods)
             {
                 try { _hooks.Unpatch(entry.Key, HarmonyPatchType.All, Owner); }
@@ -313,6 +316,7 @@ namespace KK_KneeRig
                             + " scope=" + scope + " smrId=" + item.Key + " name=\"" + s.Name + "\" oldMesh=" + s.MeshId
                             + " mesh=" + id + " oldVerts=" + s.Vertices + " verts=" + vertices
                             + " oldRecord=" + (s.Record ?? "NA") + " record=" + status + " helpers=" + helpers
+                            + (s.Ready && change ? WriteReference(Time.frameCount, item.Key, s.MeshId, id) : "")
                             + (status == "Absent" && helpers > 0 ? " alert=UntrackedHelper" : ""));
                         s.Ready = true; s.MeshId = id; s.Vertices = vertices; s.Record = status;
                     }
@@ -352,6 +356,7 @@ namespace KK_KneeRig
                 .Append(" skippedActors=").Append(_skipped).Append(" errors=").Append(_errors)
                 .Append(" dropped=").Append(_lost).AppendLine(" attribution=methodInterval values=lastPair");
             sb.Append(_events.ToString());
+            AppendMeshWrites(sb);
             foreach (Change c in _groups)
             {
                 sb.Append("BONE_DELTA actor=").Append(c.Actor).Append(" bone=").Append(c.Name).Append(" id=").Append(c.Id)
@@ -372,7 +377,7 @@ namespace KK_KneeRig
                     sb.Append("FINAL_SKIN smrId=").Append(pair.Key).Append(" mesh=").Append(pair.Value.MeshId)
                         .Append(" verts=").Append(pair.Value.Vertices).Append(" record=").AppendLine(pair.Value.Record);
             }
-            DumpHistory.Append(sb, _startFrame);
+            DumpHistory.Append(sb, _startFrame, this);
             sb.AppendLine("TRACE_END");
             return sb.ToString();
         }

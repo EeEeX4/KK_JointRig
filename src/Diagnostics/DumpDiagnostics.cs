@@ -68,7 +68,7 @@ namespace KK_KneeRig
             catch (Exception) { } // Diagnostics cannot block a restore or upload.
         }
 
-        internal static void Append(StringBuilder sb, int afterFrame = -1)
+        internal static void Append(StringBuilder sb, int afterFrame = -1, DeepTrace trace = null)
         {
             bool updates = afterFrame >= 0;
             if (updates) sb.Append("HISTORY_UPDATES_BEGIN afterFrame=").Append(afterFrame).Append(" counts=cumulative");
@@ -86,7 +86,9 @@ namespace KK_KneeRig
                     .Append("\" side=").Append(e.Side).Append(" mesh=").Append(e.Mesh).Append(" verts=").Append(e.Verts);
                 if (e.OldMesh != 0) sb.Append(" oldMesh=").Append(e.OldMesh).Append(" oldVerts=").Append(e.OldVerts);
                 if (e.Rows > 0) sb.Append(" rows=").Append(e.Rows);
-                sb.Append(" reason=").Append(e.Reason).Append(" code=").Append(e.Code).AppendLine(" writer=Unknown");
+                sb.Append(" reason=").Append(e.Reason).Append(" code=").Append(e.Code)
+                    .AppendLine(trace != null && e.Kind == "MeshChange"
+                        ? trace.WriteReference(e.Frame, e.Smr, e.OldMesh, e.Mesh) : " writer=Unknown");
             }
             sb.AppendLine(updates ? "HISTORY_UPDATES_END" : "HISTORY_END");
         }

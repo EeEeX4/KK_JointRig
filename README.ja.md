@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
-**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.1
+**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.2
 
-[ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/JointRig_1.0.1_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig は、キャラクターの体型と動きに合わせて関節まわりの輪郭を整えます。深くしゃがんだときは膝前の丸みと膝裏の密着感を保ち、脚を高く上げたときはお尻と太ももの境目のくぼみを和らげます。腕を上げると鎖骨と肩が自然に連動します。体に沿った衣装も一緒に動かし、肘が袖から、膝がストッキングから突き出るのを抑えます。
 
@@ -12,8 +12,8 @@ KK_JointRig は、キャラクターの体型と動きに合わせて関節ま�
 
 | ゲーム | ダウンロード | 使い方 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KK_JointRig_1.0.1.zip) | [使い方](docs/1.0/ガイド.ja.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.1.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.1/KKS_JointRig_1.0.1.zip) | [使い方](docs/KKS/1.0/ガイド.ja.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [使い方](docs/1.0/ガイド.ja.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [使い方](docs/KKS/1.0/ガイド.ja.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![深くしゃがんだときの膝前の丸みと膝裏の密着感](docs/1.0/squat-grid40-en.png)
 
@@ -104,6 +104,8 @@ KK_JointRig はボーンとメッシュから関節の位置と周囲の形状�
 膝を深く曲げたときや脚を大きく開いたとき、重ね着をしたときには、折れ目、急な動き、貫通が残ることがあります。使用環境、体型、再現手順と、同じポーズで補正をオン・オフにした比較画像を添えてください。動作中の問題には短い動画が役立ちます。
 
 「Dump 出力」を押してから 12 秒以内に問題を再現します。「停止して保存」で早めに終了できます。ファイルはゲームフォルダー内の `dump` に保存されます。共有前にキャラクター名、プラグイン一覧、メッシュ情報を確認してください。
+
+パネルからの出力中だけ、対象キャラクターのメッシュ差し替えを追跡します。先に出力を開始し、問題を再現してください。`MESH_WRITE` を検索すると、直接代入したアセンブリとメソッドを確認できます。Unknown は特定できなかったことを示します。通常のスナップショットや過去の履歴からは特定できません。
 
 ## アンインストール
 

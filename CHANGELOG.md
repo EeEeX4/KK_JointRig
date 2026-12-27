@@ -1,5 +1,41 @@
 # JointRig
 
+## 1.0.2 · KK & KKS
+
+### English
+
+JointRig 1.0.2 supports Koikatsu (KK) and Koikatsu Sunshine (KKS). Download **one** package for your game.
+
+- **KK** — [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip)
+- **KKS** — [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip)
+
+#### Changes
+
+- Fixed a problem where the knee could poke through stockings after another plugin replaced the mesh or restored the original. JointRig now reapplies the correction when the mesh and its bone bindings are compatible.
+- **Export dump** now records which plugin assembly and method directly replaced a mesh when the caller can be identified. Start the export before reproducing the issue, then search for `MESH_WRITE`. Tracking stops when the recording ends.
+
+#### Installation
+
+Save your work and close the game, Studio and VR. Back up the previous DLL and configuration, then merge the package’s `BepInEx` folder into the game directory. Keep `BepInEx/config/kk.kneerig.cfg`. If you used the KKS test build, remove any old `KKS_KneeRig.dll` from the plugins folder. Keep one active JointRig DLL per game.
+
+### 中文
+
+JointRig 1.0.2 支持 Koikatsu（KK）和 Koikatsu Sunshine（KKS）。请按游戏版本选择一个安装包。
+
+- **KK** — [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip)
+- **KKS** — [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip)
+
+#### 更新内容
+
+- 修复其他插件替换或还原丝袜网格后，屈膝时膝盖可能穿出丝袜的问题。网格和骨骼绑定兼容时，JointRig 会自动重新绑定并恢复表面修正。
+- **导出 Dump** 期间可追踪网格替换来源。先开始导出，再复现问题。在文件中搜索 `MESH_WRITE`，可查看捕获到的直接替换网格的插件程序集和方法。记录结束后自动停止追踪。
+
+#### 安装与升级
+
+保存当前进度，关闭游戏、工作室和 VR。备份旧版 DLL 和配置后，将安装包内的 `BepInEx` 文件夹合并到游戏目录。保留原配置 `BepInEx/config/kk.kneerig.cfg`。使用过 KKS 测试版的用户请移出旧的 `KKS_KneeRig.dll`，每个游戏只保留一个启用的 JointRig 插件。
+
+---
+
 ## 1.0.1 · KK & KKS
 
 ### English
