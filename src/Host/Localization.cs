@@ -4,7 +4,7 @@ using BepInEx.Configuration;
 using UnityEngine;
 
 [assembly: System.Reflection.AssemblyVersion(KK_KneeRig.KneeRigPlugin.PluginVersion + ".0")]
-[assembly: System.Reflection.AssemblyFileVersion(KK_KneeRig.KneeRigPlugin.PluginVersion + ".0")]
+[assembly: System.Reflection.AssemblyFileVersion(KK_KneeRig.KneeRigPlugin.PluginVersion + ".1")]
 
 namespace KK_KneeRig
 {

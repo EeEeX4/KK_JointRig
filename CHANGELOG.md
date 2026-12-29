@@ -1,8 +1,14 @@
 # JointRig
 
-## 1.0.4 · KK & KKS
+## 1.0.4 Hotfix · KK & KKS
 
 ### English
+
+**1.0.4 Hotfix · DLL file version 1.0.4.1**
+
+- Fixed gradual waist twisting in Character Maker when JointRig's waist correction and Soma Dynamics' belly physics were both active. This could cause dark seams or inward folds at the waist of fitted clothing. Both effects can stay enabled.
+
+**Studio fixes in 1.0.4**
 
 - Fixed an issue in Studio where a male character’s body could disappear when loading another scene or reloading the current scene with JointRig enabled.
 - Fixed a related issue where joint corrections could be skipped when a scene loaded multiple male characters using the same body mesh. Each character now gets an independent copy of the affected mesh.
@@ -12,6 +18,12 @@
 ---
 
 ### 中文
+
+**1.0.4 热修复 · DLL 文件版本 1.0.4.1**
+
+- 修复在角色编辑器中同时开启 JointRig 腰部补正和 Soma Dynamics 腹部物理时，长时间静置会导致腰部逐渐扭转、贴身衣物腰线出现黑缝或向内翻折的问题。两项功能可以同时开启。
+
+**1.0.4 工作室修复**
 
 - 修复在工作室开启 JointRig 后，切换场景或重新加载当前场景时，男性角色身体可能消失的问题。
 - 修复加载包含多名男性角色的场景时，因共用身体网格而可能跳过关节补正的问题。现在每名角色都会使用受影响网格的独立副本。

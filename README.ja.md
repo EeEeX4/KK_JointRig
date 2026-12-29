@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
-**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.4
+**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.4 Hotfix
 
 [ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/JointRig_1.0.4_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
