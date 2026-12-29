@@ -1885,9 +1885,22 @@ namespace KK_KneeRig
             return IsExclusiveInSnapshot(mesh, smr);
         }
 
-        // Clone a shared AssetBundle garment mesh (never o_body_a) so each character
-        // owns an exclusive writable instance even when multiple characters or a Studio
-        // card drag-drop loader share the stock garment mesh.
+        // On the KK/KKS players, a positive ID on a body renderer can be a
+        // cached bundle asset. A single live user does not mean that the next
+        // character will get a fresh mesh. Detach before any region snapshots
+        // bones or adds shapes. Runtime copies still need normal ownership checks.
+        internal static bool PrepareBodyMesh(SkinnedMeshRenderer smr)
+        {
+            if (smr == null) return false;
+            Mesh src = smr.sharedMesh;
+            if (src == null || src.GetInstanceID() <= 0) return true;
+            string name = smr.name;
+            if (!IsBodyLikeMesh(name) && name != "o_shadowcaster_cm") return true;
+            if (!src.isReadable || IsPending(src) || _meshRecords.ContainsKey(src.GetInstanceID()))
+                return false;
+            return CloneForRenderer(smr, src, true);
+        }
+
         internal static bool EnsureExclusiveGarmentMesh(SkinnedMeshRenderer smr)
         {
             if (smr == null) return false;
@@ -1895,6 +1908,11 @@ namespace KK_KneeRig
             if (src == null || !src.isReadable) return false;
             if (string.Equals(smr.name, "o_body_a", StringComparison.OrdinalIgnoreCase)) return false;
             if (IsExclusiveMeshOwner(src, smr)) return true;
+            return CloneForRenderer(smr, src, false);
+        }
+
+        private static bool CloneForRenderer(SkinnedMeshRenderer smr, Mesh src, bool body)
+        {
             // Never evict a preview to clone a shared source. Retry on release.
             if (DisplayMesh(smr) != src) return false;
 
@@ -1932,7 +1950,7 @@ namespace KK_KneeRig
 
             Mesh clone = UnityEngine.Object.Instantiate(src);
             if (clone == null) return false;
-            clone.name = src.name + "_KKClone";
+            clone.name = body ? src.name : src.name + "_KKClone";
             if (cleanRows != null)
             {
                 WriteNativeWeights(clone, cleanRows);

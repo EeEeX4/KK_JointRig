@@ -759,10 +759,14 @@ namespace KK_KneeRig
 
             HcSkin.MeshRecord rec;
             Transform[] bones;
+            // Two males in a saved scene can already share the bundle mesh
+            // before either passes the first ownership check.
+            bool prepared = HcSkin.PrepareBodyMesh(body);
+            mesh = body.sharedMesh;
             _checkedBody = body;
             _checkedMesh = mesh;
             _retryBody = Time.frameCount + 15;
-            _bodyReady = HcSkin.TryReadBinding(body, out rec, out bones)
+            _bodyReady = prepared && mesh != null && HcSkin.TryReadBinding(body, out rec, out bones)
                 && HcSkin.TryBoundPrefix(body, mesh, rec == null ? mesh.bindposes : rec.CurrentBindposes, ref bones);
             return _bodyReady;
         }

@@ -1,4 +1,4 @@
-﻿KK_JointRig 1.0.3  |  English
+﻿KK_JointRig 1.0.4  |  English
 For Koikatsu (KK) only. Works in the main game, character editor and Studio.
 KK_JointRig detects standard KK male and female rigs automatically. No extra setup is needed.
 

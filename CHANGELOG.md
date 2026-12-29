@@ -1,5 +1,23 @@
 # JointRig
 
+## 1.0.4 · KK & KKS
+
+### English
+
+- Fixed an issue in Studio where a male character’s body could disappear when loading another scene or reloading the current scene with JointRig enabled.
+- Fixed a related issue where joint corrections could be skipped when a scene loaded multiple male characters using the same body mesh. Each character now gets an independent copy of the affected mesh.
+
+**Upgrade** — Close the game, Studio and VR. Back up the existing plugin and configuration. Install `KK_JointRig_1.0.4.zip` for KK or `KKS_JointRig_1.0.4.zip` for KKS. Merge the archive’s `BepInEx` folder into the game directory. Keep your existing `BepInEx/config/kk.kneerig.cfg` and only one active JointRig DLL per game.
+
+---
+
+### 中文
+
+- 修复在工作室开启 JointRig 后，切换场景或重新加载当前场景时，男性角色身体可能消失的问题。
+- 修复加载包含多名男性角色的场景时，因共用身体网格而可能跳过关节补正的问题。现在每名角色都会使用受影响网格的独立副本。
+
+**升级方法**　关闭游戏、工作室和 VR，备份原插件和配置。KK 使用 `KK_JointRig_1.0.4.zip`，KKS 使用 `KKS_JointRig_1.0.4.zip`。将安装包内的 `BepInEx` 文件夹合并到游戏目录，保留原配置 `BepInEx/config/kk.kneerig.cfg`。每个游戏只保留一个启用的 JointRig DLL。
+
 ## 1.0.3 · KK & KKS
 
 ### English

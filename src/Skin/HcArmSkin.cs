@@ -314,7 +314,7 @@ namespace KK_KneeRig
             int scanned = 0;
             int[] reasons = new int[9];
 
-            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root, true);
             HcSkin.ObserveRenderers(all);
             _lastSmrCount = all.Length;
             _lastSmrSig = MeshSource.ComputeSmrSig(all);
@@ -1808,7 +1808,7 @@ namespace KK_KneeRig
             ResetMeshes();
             rig.RefreshArmForSkinBuild();
 
-            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root, true);
             HcSkin.ObserveRenderers(all);
             _lastSmrCount = all.Length;
             _lastSmrSig = MeshSource.ComputeSmrSig(all);

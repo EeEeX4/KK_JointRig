@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
-**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.3
+**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.4
 
-[ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/JointRig_1.0.3_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/JointRig_1.0.4_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig は、キャラクターの体型と動きに合わせて関節まわりの輪郭を整えます。深くしゃがんだときは膝前の丸みと膝裏の密着感を保ち、脚を高く上げたときはお尻と太ももの境目のくぼみを和らげます。腕を上げると鎖骨と肩が自然に連動します。体に沿った衣装も一緒に動かし、肘が袖から、膝がストッキングから突き出るのを抑えます。
 
@@ -12,8 +12,8 @@ KK_JointRig は、キャラクターの体型と動きに合わせて関節ま�
 
 | ゲーム | ダウンロード | 使い方 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KK_JointRig_1.0.3.zip) | [使い方](docs/1.0/ガイド.ja.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KKS_JointRig_1.0.3.zip) | [使い方](docs/KKS/1.0/ガイド.ja.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.4.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/KK_JointRig_1.0.4.zip) | [使い方](docs/1.0/ガイド.ja.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.4.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/KKS_JointRig_1.0.4.zip) | [使い方](docs/KKS/1.0/ガイド.ja.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![深くしゃがんだときの膝前の丸みと膝裏の密着感](docs/1.0/squat-grid40-en.png)
 

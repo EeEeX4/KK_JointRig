@@ -1,4 +1,4 @@
-# JointRig 1.0.3 mesh compatibility guide
+# JointRig 1.0.4 mesh compatibility guide
 
 This guide covers plugins that modify skinned bodies or clothing in Koikatsu (KK) and Koikatsu Sunshine (KKS). It applies to gameplay, the character editor and Studio. The BepInEx plugin ID is `kk.kneerig`.
 
@@ -55,7 +55,7 @@ When a binding changes, invalidate cached indices and pending writes for the old
 
 ## 2. What JointRig changes
 
-**Mesh ownership.** JointRig can edit an eligible, readable, exclusively held mesh in place. If two characters share a garment mesh, JointRig may give one renderer a private copy to isolate changes. The garment cloning path excludes `o_body_a`. The `_KKClone` suffix is a diagnostic hint. Use the actual binding to determine ownership.
+**Mesh ownership.** JointRig can edit an eligible, readable, exclusively held mesh in place. It may clone shared garments. From 1.0.4, JointRig can also give a character a private copy of a cached body, silhouette or shadow mesh before binding, even if only one character is visible. Body copies retain the source name. Reacquire the renderer and compare mesh references after scene loads and binding changes. The garment suffix `_KKClone` is only a diagnostic hint.
 
 **Skinning.** JointRig controls selected joints per character and side. Some regions append helper bones or reuse unused slots. Expect changes to `smr.bones`, `mesh.bindposes`, and `mesh.boneWeights`. The same bone index can acquire a different meaning.
 
@@ -92,7 +92,7 @@ For a compression plugin, map garment points to the body in a common coordinate 
 
 ### BlendShape channels
 
-Use unique names. JointRig 1.0.3 uses names beginning with `KK_KneeRig_PSD_`, `KK_HipJCM_`, and `KK_AntiClip_`. Treat these as implementation details. If rebuilding a channel list, preserve other channels' names, frames, frame weights, position, normal and tangent deltas, and per-renderer weights including zeros.
+Use unique names. JointRig 1.0.4 uses names beginning with `KK_KneeRig_PSD_`, `KK_HipJCM_`, and `KK_AntiClip_`. Treat these as implementation details. If rebuilding a channel list, preserve other channels' names, frames, frame weights, position, normal and tangent deltas, and per-renderer weights including zeros.
 
 This C# example assumes that your plugin created `MyPlugin_Fit` with a full weight of 100 and that the validated source mesh is also the displayed mesh.
 
@@ -121,7 +121,7 @@ JointRig checks for external weight edits before uploading or restoring its work
 
 ### Replacing a mesh after subdivision (MeshHandoffV1)
 
-For an active body or knee-bound stocking, use `KK_KneeRig.MeshHandoffV1` on the Unity main thread. Discover the type on the loaded `kk.kneerig` assembly if the dependency is optional. This API is available in 1.0.3.
+For an active body or knee-bound stocking, use `KK_KneeRig.MeshHandoffV1` on the Unity main thread. Discover the type on the loaded `kk.kneerig` assembly if the dependency is optional. This API is available since 1.0.3.
 
 1. Save the current renderer and source mesh. Make a private direct copy with unchanged skin rows, vertex order and bindposes. Preserve the BlendShapes your editor needs. Immediately call `TryCleanCopy(source, copy)`. A successful call removes JointRig skin edits from the detached copy only. It does not change the visible mesh, triangles or BlendShapes. If the call returns false, do not subdivide inherited helper weights. Use a known clean source or defer the edit.
 2. Subdivide the clean copy. Preserve the stock bone order and bindposes. Derive the new rows from the clean input. Recheck your own outfit identity, edit revision and source geometry after any asynchronous work. Discard stale jobs.
@@ -136,7 +136,7 @@ The optional Studio adapter watches `MeshData.Clone` and `MeshHandle.Swap` only 
 
 ### JointRigInterop v1
 
-Check for `KK_KneeRig.JointRigInterop` on the loaded JointRig assembly. This type is available in 1.0.3. Use the Unity main thread for every call, subscription and unsubscription. Optional integrations can check for the type and the `ApiVersion` constant before enabling the bridge.
+Check for `KK_KneeRig.JointRigInterop` on the loaded JointRig assembly. This type is available since 1.0.3. Use the Unity main thread for every call, subscription and unsubscription. Optional integrations can check for the type and the `ApiVersion` constant before enabling the bridge.
 
 **Read the baseline.** Call `JointRigInterop.TryGetStockSkinSnapshot(smr, sourceMesh, out snapshot)` with the exact current source mesh. The call can fail during setup, loss of ownership, replacement or retirement. Skip that pass on failure. A display proxy may differ from the source. Cache only for the same renderer, mesh and binding generation.
 
@@ -292,7 +292,7 @@ Test **Reduce clothing clipping** separately. Compare the same outfit and pose w
 
 ## 6. Source map
 
-Search these symbols in `JointRig_1.0.3_source.zip` from the [1.0.3 release](https://github.com/EeEeX4/KK_JointRig/releases/tag/v1.0.3). These are internal implementation references. Integration does not require calling them.
+Search these symbols in `JointRig_1.0.4_source.zip` from the [1.0.4 release](https://github.com/EeEeX4/KK_JointRig/releases/tag/v1.0.4). These are internal implementation references. Integration does not require calling them.
 
 | Concern | Source file | Search symbols |
 | --- | --- | --- |

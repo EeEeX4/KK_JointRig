@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
-**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.3
+**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.4
 
-[소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/JointRig_1.0.3_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/JointRig_1.0.4_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤곽을 다듬습니다. 깊이 앉을 때 무릎 앞쪽의 둥근 모양을 살리면서 오금에서 허벅지와 종아리가 맞닿도록 합니다. 다리를 높이 들면 엉덩이와 허벅지 사이가 움푹 파이는 현상을 줄이고, 팔을 들면 쇄골과 어깨가 자연스럽게 따라 움직입니다. 몸에 붙는 옷도 함께 조정해 팔꿈치가 소매를 뚫거나 무릎이 스타킹 밖으로 드러나는 현상을 줄입니다.
 
@@ -12,8 +12,8 @@ KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤�
 
 | 게임 | 다운로드 | 사용 설명서 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KK_JointRig_1.0.3.zip) | [사용 설명서](docs/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KKS_JointRig_1.0.3.zip) | [사용 설명서](docs/KKS/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.4.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/KK_JointRig_1.0.4.zip) | [사용 설명서](docs/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.4.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/KKS_JointRig_1.0.4.zip) | [사용 설명서](docs/KKS/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![깊이 쪼그려 앉았을 때 무릎 앞쪽의 곡선과 오금의 밀착 상태](docs/1.0/squat-grid40-en.png)
 

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace KK_KneeRig
 {
-    // Candidate selection only. Ownership, teardown and diagnostics see all users.
+    // Only binding passes may detach a cached body asset. Diagnostics and teardown stay read-only.
     internal static class SkinCandidates
     {
         internal static bool IsProxy(SkinnedMeshRenderer r)
@@ -16,13 +16,17 @@ namespace KK_KneeRig
             return mesh == null || (mesh.hideFlags & mask) == mask;
         }
 
-        internal static SkinnedMeshRenderer[] Read(Transform root)
+        internal static SkinnedMeshRenderer[] Read(Transform root, bool forBinding = false)
         {
             var all = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             int n = 0;
             for (int i = 0; i < all.Length; i++)
             {
-                if (IsProxy(all[i])) { HcSkin.ObserveRenderer(all[i]); continue; }
+                if (IsProxy(all[i]) || (forBinding && !HcSkin.PrepareBodyMesh(all[i])))
+                {
+                    HcSkin.ObserveRenderer(all[i]);
+                    continue;
+                }
                 if (i != n) all[n] = all[i];
                 n++;
             }
@@ -30,12 +34,17 @@ namespace KK_KneeRig
             return all;
         }
 
+        // Both list callers build surface edits.
         internal static void Compact(List<SkinnedMeshRenderer> all)
         {
             int n = 0;
             for (int i = 0; i < all.Count; i++)
             {
-                if (IsProxy(all[i])) { HcSkin.ObserveRenderer(all[i]); continue; }
+                if (IsProxy(all[i]) || !HcSkin.PrepareBodyMesh(all[i]))
+                {
+                    HcSkin.ObserveRenderer(all[i]);
+                    continue;
+                }
                 if (i != n) all[n] = all[i];
                 n++;
             }

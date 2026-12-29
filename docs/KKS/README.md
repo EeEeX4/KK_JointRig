@@ -1,4 +1,4 @@
-# KKS_JointRig 1.0.3
+# KKS_JointRig 1.0.4
 
 Koikatsu Sunshine (KKS) build of JointRig. The KK and KKS targets share the joint solver and use separate game assemblies. Install only the DLL built for your game.
 
@@ -8,7 +8,7 @@ On Windows, install a .NET SDK and Python 3. Use a KKS installation with BepInEx
 
 ```powershell
 .\build_kks.ps1 -GameRoot 'E:\KKS'
-python -B tools/package_release.py --kks dist/1.0.3/KKS_JointRig_1.0.3.zip
+python -B tools/package_release.py --kks dist/1.0.4/KKS_JointRig_1.0.4.zip
 ```
 
 The build defines `KKS`, targets Unity 2019.4, and reads references from `CharaStudio_Data/Managed` and `BepInEx/core`. The package contains the license, four localized guides, and one DLL at `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll`.
