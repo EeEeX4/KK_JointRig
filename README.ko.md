@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
-**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.4
+**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.4 Hotfix
 
 [소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/JointRig_1.0.4_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
 

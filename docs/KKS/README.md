@@ -1,4 +1,4 @@
-# KKS_JointRig 1.0.4
+# KKS_JointRig 1.0.4 Hotfix
 
 Koikatsu Sunshine (KKS) build of JointRig. The KK and KKS targets share the joint solver and use separate game assemblies. Install only the DLL built for your game.
 

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Joint corrections for Koikatsu (KK) and Koikatsu Sunshine (KKS)** · 1.0.4
+**Joint corrections for Koikatsu (KK) and Koikatsu Sunshine (KKS)** · 1.0.4 Hotfix
 
 [Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.4/JointRig_1.0.4_source.zip) · [Release notes](CHANGELOG.md) · [GPL-3.0](LICENSE)
 

@@ -1,4 +1,4 @@
-KKS_JointRig 1.0.4  |  English
+KKS_JointRig 1.0.4 Hotfix  |  English
 For Koikatsu Sunshine (KKS) only. Works in the main game, character editor and Studio.
 KKS_JointRig detects standard KKS male and female rigs automatically. No extra setup is needed.
 

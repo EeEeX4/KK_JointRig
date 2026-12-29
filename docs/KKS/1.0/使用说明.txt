@@ -1,4 +1,4 @@
-KKS_JointRig 1.0.4  |  简体中文
+KKS_JointRig 1.0.4 Hotfix  |  简体中文
 适用于 Koikatsu Sunshine（KKS）主游戏、角色编辑器和工作室。
 支持 KKS 标准男女角色，加载角色后自动识别骨骼，无需单独设置。
 
