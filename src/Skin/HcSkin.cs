@@ -73,7 +73,7 @@ namespace KK_KneeRig
 
             // Studio swaps some meshes at runtime; rebuilding every frame would allocate
             // without bound, so a revert is repaired after a brief throttle.
-            if (ShouldThrottleBuild(HasBuilt, _edits.Count, _lastBuildFrame))
+            if (ShouldThrottleBuild(HasBuilt, _edits, _lastBuildFrame))
                 return false;
 
             _lastBuildFrame = Time.frameCount;
@@ -186,7 +186,7 @@ namespace KK_KneeRig
             int[] reasons = new int[10];
             StringBuilder fails = new StringBuilder();
 
-            SkinnedMeshRenderer[] all = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
             HcSkin.ObserveRenderers(all);
             _lastSmrCount = all.Length;
             _lastSmrSig = MeshSource.ComputeSmrSig(all);
@@ -325,7 +325,7 @@ namespace KK_KneeRig
 
             SkinnedMeshRenderer bestSmr = null;
             int bestVerts = 0;
-            SkinnedMeshRenderer[] all = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
             for (int i = 0; i < all.Length; i++)
             {
                 SkinnedMeshRenderer smr = all[i];
@@ -503,23 +503,32 @@ namespace KK_KneeRig
             if (thighIdx < 0) return false;
             if (calfIdx < 0 && !manyBones) return false;
 
-            BoneWeight[] bw = src.boneWeights;
-            if (bw == null || bw.Length == 0) return false;
-            if (calfIdx >= 0)
+            int count = ReadNativeRows(src);
+            if (count == 0) return false;
+            if (calfIdx < 0) return true;
+            float ignored;
+            return ClassifyLegWeights(ReadRowBuffer(), count, thighIdx, thigh2Idx, calfIdx,
+                true, out ignored) != HcMath.GarmentSkipFar;
+        }
+
+        private static int ClassifyLegWeights(BoneWeight[] rows, int count, int thighIdx,
+            int thigh2Idx, int calfIdx, bool eligibilityOnly, out float maxThigh)
+        {
+            maxThigh = 0f;
+            float maxCalf = 0f;
+            for (int v = 0; v < count; v++)
             {
-                float preMaxThigh = 0f;
-                float preMaxCalf = 0f;
-                for (int v = 0; v < bw.Length; v++)
-                {
-                    float t = SlotWeight(bw[v], thighIdx);
-                    if (thigh2Idx >= 0) t += SlotWeight(bw[v], thigh2Idx);
-                    if (t > preMaxThigh) preMaxThigh = t;
-                    float cf = SlotWeight(bw[v], calfIdx);
-                    if (cf > preMaxCalf) preMaxCalf = cf;
-                }
-                if (HcMath.GarmentVerdict(preMaxThigh, preMaxCalf) == HcMath.GarmentSkipFar) return false;
+                float t = SlotWeight(rows[v], thighIdx);
+                if (thigh2Idx >= 0) t += SlotWeight(rows[v], thigh2Idx);
+                if (t > maxThigh) maxThigh = t;
+                float c = SlotWeight(rows[v], calfIdx);
+                if (c > maxCalf) maxCalf = c;
+                // The clone preflight needs only yes/no. The final binding
+                // always measures the full mesh for band selection and diagnostics.
+                if (eligibilityOnly && (maxThigh >= HcMath.GmSkipThigh || maxCalf >= HcMath.GmSockCalf))
+                    break;
             }
-            return true;
+            return HcMath.GarmentVerdict(maxThigh, maxCalf);
         }
 
         // ------------------------------------------------------------------
@@ -626,23 +635,12 @@ namespace KK_KneeRig
             //
             // A calf-less thigh sleeve (calfIdx < 0) has no calf weight to measure and
             // keeps the v1.0.0 `knee_garment` treatment unchanged.
-            BoneWeight[] verdictBw = (existingRec != null && existingRec.StockWeights != null
-                && existingRec.StockWeights.Length == bw.Length)
-                ? existingRec.StockWeights : bw;
             float preMaxThigh = 0f;
-            float preMaxCalf = 0f;
             bool sockBand = false;
             if (calfIdx >= 0)
             {
-                for (int v = 0; v < verdictBw.Length; v++)
-                {
-                    float t = SlotWeight(verdictBw[v], thighIdx);
-                    if (thigh2Idx >= 0) t += SlotWeight(verdictBw[v], thigh2Idx);
-                    if (t > preMaxThigh) preMaxThigh = t;
-                    float cf = SlotWeight(verdictBw[v], calfIdx);
-                    if (cf > preMaxCalf) preMaxCalf = cf;
-                }
-                int verdict = HcMath.GarmentVerdict(preMaxThigh, preMaxCalf);
+                int verdict = ClassifyLegWeights(bw, bw.Length, thighIdx, thigh2Idx, calfIdx,
+                    false, out preMaxThigh);
                 if (verdict == HcMath.GarmentSkipFar)
                 {
                     reason = FailCalfOnlySock;
@@ -1325,14 +1323,16 @@ namespace KK_KneeRig
 
         // Compression and stretch have disjoint activation ranges. End the
         // previous ramp before changing targets, even on a timeline seek.
-        internal void ApplyPosterior(SideMap side, ref HcMath.HcHipSiriDeltas pose, bool fastPass)
+        internal void ApplyPosterior(SideMap side, ref HcMath.HcHipSiriDeltas pose, bool fastPass, float pull)
         {
             float spread = HcMath.Smooth01((pose.RawAbdDeg - 52f) / 32f);
             float flex = HcMath.Smooth01((pose.FlexDeg - 94f) / 26f);
             float ext = HcMath.Smooth01((pose.ExtDeg - 15f) / 16f)
                 * (1f - HcMath.Smooth01((pose.RawAbdDeg - 26f) / 26f));
             bool compression = ext > 0f;
-            float ramp = compression ? ext : spread + (1f - spread) * flex;
+            // Only the forward/side stretch is adjustable. Keep extension and
+            // the contact solver on the original, unscaled pose response.
+            float ramp = compression ? ext : (spread + (1f - spread) * flex) * pull;
             if (ramp <= 0f)
             {
                 if (_foldActive) HcSkin.QueueRamps(_edits, 0f);
@@ -1478,7 +1478,7 @@ namespace KK_KneeRig
         {
             if (HcSkin.CheckEditsValid(HasBuilt, _edits, _lastSmrCount, ref _lastScanFrame,
                 _lastSmrSig, _transientSkips, root)) return true;
-            if (HcSkin.ShouldThrottleBuild(HasBuilt, _edits.Count, _lastBuildFrame))
+            if (HcSkin.ShouldThrottleBuild(HasBuilt, _edits, _lastBuildFrame))
                 return false;
 
             _lastBuildFrame = Time.frameCount;
@@ -1490,7 +1490,7 @@ namespace KK_KneeRig
         {
             ResetMeshes();
 
-            SkinnedMeshRenderer[] all = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
             HcSkin.ObserveRenderers(all);
             _lastSmrCount = all.Length;
             _lastScanFrame = Time.frameCount;

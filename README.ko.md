@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어**
 
-**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.2
+**Koikatsu (KK) 및 Koikatsu Sunshine (KKS) 관절 보정 플러그인** · 1.0.3
 
-[소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[소스 코드](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/JointRig_1.0.3_source.zip) · [릴리스 노트](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤곽을 다듬습니다. 깊이 앉을 때 무릎 앞쪽의 둥근 모양을 살리면서 오금에서 허벅지와 종아리가 맞닿도록 합니다. 다리를 높이 들면 엉덩이와 허벅지 사이가 움푹 파이는 현상을 줄이고, 팔을 들면 쇄골과 어깨가 자연스럽게 따라 움직입니다. 몸에 붙는 옷도 함께 조정해 팔꿈치가 소매를 뚫거나 무릎이 스타킹 밖으로 드러나는 현상을 줄입니다.
 
@@ -12,8 +12,8 @@ KK_JointRig는 캐릭터의 체형과 움직임에 따라 관절 주변의 윤�
 
 | 게임 | 다운로드 | 사용 설명서 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [사용 설명서](docs/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [사용 설명서](docs/KKS/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KK_JointRig_1.0.3.zip) | [사용 설명서](docs/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KKS_JointRig_1.0.3.zip) | [사용 설명서](docs/KKS/1.0/사용설명서.ko.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![깊이 쪼그려 앉았을 때 무릎 앞쪽의 곡선과 오금의 밀착 상태](docs/1.0/squat-grid40-en.png)
 
@@ -86,13 +86,15 @@ KK_JointRig는 뼈대와 메시를 읽어 관절 위치와 주변 형태를 파�
 
 ## 강도 조절
 
-여섯 항목의 기본값은 모두 **1.0**입니다. 조정하려는 포즈에서 일시 정지하고 한 번에 한 항목씩 0.1 단위로 바꾼 다음 전체 동작을 재생해 확인하세요. 숫자를 클릭하면 값을 직접 입력할 수 있습니다. Enter로 적용하고 Esc로 취소합니다.
+여덟 항목의 기본값은 모두 **1.0**입니다. 조정하려는 포즈에서 일시 정지하고 한 번에 한 항목씩 0.1 단위로 바꾼 다음 전체 동작을 재생해 확인하세요. 숫자를 클릭하면 값을 직접 입력할 수 있습니다. Enter로 적용하고 Esc로 취소합니다.
 
 | 패널 항목 | 범위 | 조절 방법 |
 | --- | --- | --- |
 | 쇄골 연동 강도 | 0–1.2 | 팔을 들 때 어깨가 너무 올라가면 낮추고 거의 움직이지 않으면 높입니다. |
 | 무릎 위 볼륨 | 0–1.5 | 무릎을 굽혔을 때 앞쪽이 평평하면 높이고 너무 튀어나오면 낮춥니다. |
 | 골반 윤곽 보정 | 0–1.0 | 엉덩이나 허벅지가 너무 불룩하면 낮춥니다. 0으로 설정해도 고관절 본 보정은 유지되고 표면 보정만 꺼집니다. |
+| 엉덩이 주름 | 0–1.0 | 다리를 높이 들거나 옆으로 벌렸을 때 주름이 깊으면 낮추세요. 골반 윤곽 보정이 0이면 효과가 없습니다. |
+| 허벅지 당김 | 0–1.0 | 허벅지 윗부분이 너무 당겨 보이면 낮추세요. 두 항목 모두 엉덩이 볼륨 유지와 다리를 뒤로 뻗을 때의 보정에는 영향을 주지 않습니다. |
 | 속옷 보정 | 0–2.5 | 앉거나 다리를 들었을 때 가랑이와 다리 둘레 안쪽을 확인합니다. |
 | 스타킹 보정 | 0–2.5 | 무릎을 깊게 굽혀 앞쪽을 확인합니다. |
 | 소매 보정 | 0–2.5 | 팔짱을 끼고 팔꿈치 끝과 양옆을 확인합니다. |

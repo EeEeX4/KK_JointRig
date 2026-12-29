@@ -463,7 +463,62 @@ namespace KK_KneeRig
             _win.y = Mathf.Clamp(_win.y, 0f, Mathf.Max(0f, maxH - _win.height));
         }
 
+        // XUnity can translate even cached, already localized IMGUI text. Scope
+        // the opt-out to this window callback and respect an existing pause.
+        private delegate void ChangePause();
+        private static class PanelTranslation
+        {
+            private delegate bool ReadPause();
+            private static readonly ReadPause IsPaused;
+            private static readonly ChangePause Pause, Resume;
+
+            static PanelTranslation()
+            {
+                try
+                {
+                    const string ns = "XUnity.AutoTranslator.Plugin.Core";
+                    foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+                    {
+                        if (assembly.GetName().Name != ns) continue;
+                        var api = assembly.GetType(ns + ".AutoTranslator");
+                        var property = api == null ? null : api.GetProperty("Default");
+                        object translator = property == null ? null : property.GetValue(null, null);
+                        if (translator == null) return;
+                        Type type = translator.GetType();
+                        var read = type.GetMethod("IsTemporarilyDisabled",
+                            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                            System.Reflection.BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+                        var pause = type.GetMethod("DisableAutoTranslator", Type.EmptyTypes);
+                        var resume = type.GetMethod("EnableAutoTranslator", Type.EmptyTypes);
+                        if (read == null || pause == null || resume == null) return;
+                        Pause = (ChangePause)Delegate.CreateDelegate(typeof(ChangePause), translator, pause);
+                        Resume = (ChangePause)Delegate.CreateDelegate(typeof(ChangePause), translator, resume);
+                        IsPaused = (ReadPause)Delegate.CreateDelegate(typeof(ReadPause), translator, read);
+                        return;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.LogWarning("Optional XUnity panel integration unavailable: " + ex.Message);
+                }
+            }
+
+            internal static ChangePause Suspend()
+            {
+                if (IsPaused == null || IsPaused()) return null;
+                Pause();
+                return Resume;
+            }
+        }
+
         private void Draw(int id)
+        {
+            ChangePause resume = PanelTranslation.Suspend();
+            try { DrawContents(); }
+            finally { if (resume != null) resume(); }
+        }
+
+        private void DrawContents()
         {
             DrawPanelHeader();
             bool masterOn = Enabled.Value;
@@ -493,6 +548,10 @@ namespace KK_KneeRig
                 ? activeProfile.ThighShelfGain : ThighShelfGain.Value;
             float viewHipJcmGain = (editChar && activeProfile != null)
                 ? activeProfile.HipJcmGain : HipJcmGain.Value;
+            float viewHipFoldStrength = (editChar && activeProfile != null)
+                ? activeProfile.HipFoldStrength : HipFoldStrength.Value;
+            float viewHipPullStrength = (editChar && activeProfile != null)
+                ? activeProfile.HipPullStrength : HipPullStrength.Value;
             bool viewAntiClipOn = (viewRegions & RigRegions.GarmentAntiClip) != 0;
 
             // Top control bar
@@ -744,6 +803,8 @@ namespace KK_KneeRig
                 }
                 SliderRow(Tr(Msg.Thigh), ThighShelfGain, viewThighShelfGain, 0f, 1.5f, "0.00");
                 SliderRow(Tr(Msg.Hip), HipJcmGain, viewHipJcmGain, HipGainRange.MinValue, HipGainRange.MaxValue, "0.00");
+                SliderRow(Tr(Msg.HipFold), HipFoldStrength, viewHipFoldStrength, HipGainRange.MinValue, HipGainRange.MaxValue, "0.00");
+                SliderRow(Tr(Msg.HipPull), HipPullStrength, viewHipPullStrength, HipGainRange.MinValue, HipGainRange.MaxValue, "0.00");
             }
 
             GUILayout.Space(4f);
@@ -799,6 +860,8 @@ namespace KK_KneeRig
                 else if (entry == ElbowAntiClipGain) p.ElbowAntiClipGain = value;
                 else if (entry == ThighShelfGain) p.ThighShelfGain = value;
                 else if (entry == HipJcmGain) p.HipJcmGain = value;
+                else if (entry == HipFoldStrength) p.HipFoldStrength = value;
+                else if (entry == HipPullStrength) p.HipPullStrength = value;
                 return;
             }
             if (!slider)

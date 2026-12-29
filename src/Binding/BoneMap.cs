@@ -900,7 +900,7 @@ namespace KK_KneeRig
 
             if (meshRoot != null && KneeRigPlugin.WillLogRuntime)
                 KneeRigPlugin.LogRuntime("[Root] meshRoot=" + meshRoot.name
-                    + " smr=" + meshRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true).Length);
+                    + " smr=" + SkinCandidates.Read(meshRoot).Length);
 
             m.Shapes = ShapeRegistry.Find(m.Chara);
             m.L.Shapes = m.R.Shapes = m.ArmL.Shapes = m.ArmR.Shapes = m.Torso.Shapes = m.Shapes;
@@ -995,7 +995,7 @@ namespace KK_KneeRig
             s.RestArm00FromBind = false;
             if (meshRoot == null) return;
 
-            SkinnedMeshRenderer[] smrs = meshRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] smrs = SkinCandidates.Read(meshRoot);
             for (int i = 0; i < smrs.Length; i++)
             {
                 SkinnedMeshRenderer smr = smrs[i];
@@ -1099,7 +1099,7 @@ namespace KK_KneeRig
 
         private static bool HasBodyMesh(Transform t)
         {
-            SkinnedMeshRenderer[] all = t.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(t);
             for (int i = 0; i < all.Length; i++)
             {
                 if (all[i] == null) continue;

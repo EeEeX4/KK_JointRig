@@ -69,7 +69,7 @@ namespace KK_KneeRig
         internal static int ComputeSmrSig(Transform root)
         {
             if (root == null) return 0;
-            return ComputeSmrSig(root.GetComponentsInChildren<SkinnedMeshRenderer>(true));
+            return ComputeSmrSig(SkinCandidates.Read(root));
         }
     }
 }

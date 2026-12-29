@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
-**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.2
+**Koikatsu (KK)・Koikatsu Sunshine (KKS) 用関節補正プラグイン** · 1.0.3
 
-[ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[ソースコード](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/JointRig_1.0.3_source.zip) · [リリースノート](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig は、キャラクターの体型と動きに合わせて関節まわりの輪郭を整えます。深くしゃがんだときは膝前の丸みと膝裏の密着感を保ち、脚を高く上げたときはお尻と太ももの境目のくぼみを和らげます。腕を上げると鎖骨と肩が自然に連動します。体に沿った衣装も一緒に動かし、肘が袖から、膝がストッキングから突き出るのを抑えます。
 
@@ -12,8 +12,8 @@ KK_JointRig は、キャラクターの体型と動きに合わせて関節ま�
 
 | ゲーム | ダウンロード | 使い方 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [使い方](docs/1.0/ガイド.ja.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [使い方](docs/KKS/1.0/ガイド.ja.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KK_JointRig_1.0.3.zip) | [使い方](docs/1.0/ガイド.ja.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KKS_JointRig_1.0.3.zip) | [使い方](docs/KKS/1.0/ガイド.ja.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![深くしゃがんだときの膝前の丸みと膝裏の密着感](docs/1.0/squat-grid40-en.png)
 
@@ -86,13 +86,15 @@ KK_JointRig はボーンとメッシュから関節の位置と周囲の形状�
 
 ## 補正強度の調整
 
-6 項目の初期値はすべて **1.0** です。気になるポーズで一時停止し、1 項目ずつ 0.1 刻みで調整してから、動きを再生して確認してください。数値をクリックすると直接入力できます。Enter で確定、Esc でキャンセルします。
+8 項目の初期値はすべて **1.0** です。気になるポーズで一時停止し、1 項目ずつ 0.1 刻みで調整してから、動きを再生して確認してください。数値をクリックすると直接入力できます。Enter で確定、Esc でキャンセルします。
 
 | パネルの項目 | 範囲 | 調整の目安 |
 | --- | --- | --- |
 | 鎖骨の連動強度 | 0–1.2 | 肩が上がりすぎるときは下げ、腕にほとんど追従しないときは上げます。 |
 | 膝上のふくらみ | 0–1.5 | 曲げた膝の前が平らなら上げ、ふくらみすぎるなら下げます。 |
 | 腰のくぼみ補正 | 0–1.0 | お尻や太ももがふくらみすぎるときは下げます。0 で表面の補正だけがオフになり、股関節のボーン補正は続きます。 |
+| お尻のしわ | 0–1.0 | 脚を高く上げたり横に開いたりしたときのしわが深すぎる場合は下げます。腰のくぼみ補正が 0 のときは無効です。 |
+| 脚の付け根の引き | 0–1.0 | 脚の付け根が引っ張られすぎる場合は下げます。どちらもお尻のボリュームを保つ補正と脚を後ろに伸ばすときの補正には影響しません。 |
 | 下着の補正 | 0–2.5 | 座ったときや脚を上げたときに、股下と脚ぐりの内側を確認します。 |
 | ストッキング | 0–2.5 | 膝を深く曲げ、前側を確認します。 |
 | 袖の補正 | 0–2.5 | 腕を組み、肘先と両側を確認します。 |

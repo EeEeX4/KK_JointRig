@@ -31,7 +31,7 @@ namespace KK_KneeRig
             s.HipCacheValid = false;
         }
 
-        private static void ApplyHipSide(SideMap s, bool fastTimelinePass)
+        private static void ApplyHipSide(SideMap s, bool fastTimelinePass, float pull)
         {
             Quaternion curThigh = s.Hip.localRotation;
             Quaternion restThigh = (s.Rig != null && s.Rig.Built) ? s.Rig.RestHipRot : s.BaseHipRot;
@@ -55,7 +55,7 @@ namespace KK_KneeRig
             }
 
             if (s.HipLegSkin != null)
-                s.HipLegSkin.ApplyPosterior(s, ref hd, fastTimelinePass);
+                s.HipLegSkin.ApplyPosterior(s, ref hd, fastTimelinePass, pull);
 
             s.SiriDiagnostic = ApplyHipBone(s.Shapes.Slots[(int)s.SiriSlot],
                 new LocalTrs(hd.PosOffset, hd.RotDelta, hd.ScaleMult));

@@ -12,6 +12,7 @@ namespace KK_KneeRig
     internal partial class HcSkin
     {
         private static readonly List<BoneWeight> _liveRows = new List<BoneWeight>();
+        private static readonly List<BoneWeight> _copyRows = new List<BoneWeight>();
         private static BoneWeight[] _rowSnapshot = new BoneWeight[0];
         private delegate BoneWeight[] RowArrayReader(List<BoneWeight> rows);
         private static RowArrayReader _readRowArray = BindRowArrayReader();
@@ -219,14 +220,9 @@ namespace KK_KneeRig
             return true;
         }
 
-        // Unity uploads the entire array even for a single dirty ring. Before each
-        // upload or restore, yield edited rows to their external writer. Only adopt
-        // rows that will still work when our temporary bones are removed.
-        private static bool MergeExternalRows(MeshRecord rec)
+        // Only the first _liveRows.Count elements are valid. Use synchronously.
+        private static BoneWeight[] ReadRowBuffer()
         {
-            int count = ReadNativeRows(rec.Mesh);
-            BoneWeight[] last = rec.WorkingWeights;
-            if (count != last.Length) return false;
             // The managed list remains unchanged until the next GetBoneWeights.
             // Keep its backing array local and read only during this comparison.
             BoneWeight[] rows = null;
@@ -236,18 +232,47 @@ namespace KK_KneeRig
                 try { rows = read(_liveRows); }
                 catch (Exception) { _readRowArray = null; }
             }
-            if (rows == null || rows.Length < last.Length)
+            if (rows == null || rows.Length < _liveRows.Count)
             {
-                if (_rowSnapshot.Length < last.Length) _rowSnapshot = new BoneWeight[last.Length];
+                if (_rowSnapshot.Length < _liveRows.Count) _rowSnapshot = new BoneWeight[_liveRows.Count];
                 rows = _rowSnapshot;
                 _liveRows.CopyTo(rows, 0);
             }
+            return rows;
+        }
+
+        // Unity uploads the entire array even for a single dirty ring. Before each
+        // upload or restore, yield edited rows to their external writer. Only adopt
+        // rows that will still work when our temporary bones are removed.
+        private static bool MergeExternalRows(MeshRecord rec)
+        {
+            int count = ReadNativeRows(rec.Mesh);
+            BoneWeight[] last = rec.WorkingWeights;
+            if (count != last.Length) return false;
+            BoneWeight[] rows = ReadRowBuffer();
             bool identical;
             int changed = WeightBlocks.Merge(rec, rows, last, out identical);
-            if (changed > 0) rec.ExternalRevision++;
+            if (changed > 0)
+            {
+                rec.ExternalRevision++;
+                Changed(rec, SkinChanges.ExternalWeights);
+            }
             if (changed > 0 && DumpHistory.Enabled)
                 DumpHistory.Record("ExternalWeights", rec.Smr, rec.Mesh, "StockRowsAdopted", rows: changed);
             return identical;
+        }
+
+        private static bool CopyRowsMatch(Mesh copy, MeshRecord rec)
+        {
+            copy.GetBoneWeights(_copyRows);
+            if (_copyRows.Count != _liveRows.Count) return HandoffRejected(rec, "RowCount");
+            BoneWeight[] live = ReadRowBuffer();
+            for (int i = 0; i < _copyRows.Count; i++)
+            {
+                BoneWeight row = _copyRows[i];
+                if (!SameLiveRow(ref row, ref live[i])) return HandoffRejected(rec, "NotDirectCopy");
+            }
+            return true;
         }
 
         private static BoneWeight[] RecoverCopiedRows(MeshRecord rec)
@@ -256,10 +281,12 @@ namespace KK_KneeRig
             // edits on the copy without feeding them back to the source.
             if (_liveRows.Count != rec.StockWeights.Length) return null;
             BoneWeight[] restore = rec.StockWeights;
+            BoneWeight[] live = ReadRowBuffer();
             for (int v = 0; v < _liveRows.Count; v++)
             {
-                BoneWeight row = _liveRows[v];
-                if (SameRow(row, rec.WorkingWeights[v]) || SameRow(row, rec.StockWeights[v])) continue;
+                if (SameLiveRow(ref live[v], ref rec.WorkingWeights[v])
+                    || SameLiveRow(ref live[v], ref rec.StockWeights[v])) continue;
+                BoneWeight row = live[v];
                 if (!TryNormalizeStockRow(rec, ref row)) return null;
                 if (ReferenceEquals(restore, rec.StockWeights)) restore = (BoneWeight[])restore.Clone();
                 restore[v] = row;
@@ -283,7 +310,7 @@ namespace KK_KneeRig
             return true;
         }
 
-        // The only native weight setter in these two files.
+        // Unhooked writes for detached copies and other non-preview meshes.
         private static void WriteNativeWeights(Mesh mesh, BoneWeight[] weights)
         {
             mesh.boneWeights = weights;
@@ -318,7 +345,10 @@ namespace KK_KneeRig
                 if (identical && !SameLiveRow(ref next, ref rec.WorkingWeights[v])) identical = false;
                 rec.WorkingWeights[v] = next;
             }
-            if (!identical) WriteNativeWeights(rec.Mesh, rec.WorkingWeights);
+            // StudioFleshFit 1.8.2 intercepts the setter in SubmitWeights itself
+            // to transfer changes to its (possibly subdivided) display mesh.
+            if (!identical) rec.Mesh.boneWeights = rec.WorkingWeights;
+            Changed(rec, identical ? SkinChanges.Weights : SkinChanges.Weights | SkinChanges.Uploaded);
             for (int i = 0; i < rec.DirtyCount; i++) rec.Dirty[rec.DirtyVertices[i]] = false;
             rec.DirtyCount = 0;
         }

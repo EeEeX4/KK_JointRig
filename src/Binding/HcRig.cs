@@ -986,9 +986,7 @@ namespace KK_KneeRig
                 if (ct != null)
                 {
                     RescueNativeChildren(ct, ct.parent);
-                    ct.SetParent(null, false);
-                    ct.name = "__dead_" + ct.name;
-                    UnityEngine.Object.Destroy(ct.gameObject);
+                    HcSkin.RetireHelper(ct);
                 }
             }
             _created.Clear();

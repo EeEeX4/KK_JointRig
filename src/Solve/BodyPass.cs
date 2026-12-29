@@ -76,17 +76,18 @@ namespace KK_KneeRig
             if ((regions & RigRegions.ArmR) != 0) ApplyArmSide(map.ArmR,paired,rigsPrepared,replay);
         }
 
-        private static HcMath.HcHipSiriDeltas HipOutput(SideMap side, bool owned, bool replay)
+        private static HcMath.HcHipSiriDeltas HipOutput(SideMap side, bool owned, bool replay, float pull)
         {
             if (!owned || side == null) return default(HcMath.HcHipSiriDeltas);
-            ApplyHipSide(side,replay);
+            ApplyHipSide(side,replay,pull);
             return side.HipCacheValid ? side.HipCacheDeltas : default(HcMath.HcHipSiriDeltas);
         }
 
         private static void Hips(BoneMap m,RigRegions regions,bool replay)
         {
-            HcMath.HcHipSiriDeltas left = HipOutput(m.L,(regions & RigRegions.HipL) != 0,replay);
-            HcMath.HcHipSiriDeltas right = HipOutput(m.R,(regions & RigRegions.HipR) != 0,replay);
+            float pull = GetHipPullStrength(m.Profile);
+            HcMath.HcHipSiriDeltas left = HipOutput(m.L,(regions & RigRegions.HipL) != 0,replay,pull);
+            HcMath.HcHipSiriDeltas right = HipOutput(m.R,(regions & RigRegions.HipR) != 0,replay,pull);
             Transform waist = m.L != null && m.L.WaistS2 != null ? m.L.WaistS2 : (m.R == null ? null : m.R.WaistS2);
             if (waist != null && m.Shapes != null && m.Shapes.Has(ShapeBone.Waist2,waist,TrsChannels.None))
             {
@@ -98,7 +99,7 @@ namespace KK_KneeRig
             float gain = GetHipJcmGain(m.Profile);
             if (gain <= .0001f) { m.HipJcm.ResetWeights(); return; }
             if (!replay) m.HipJcm.Ensure(m.MeshRoot);
-            m.HipJcm.Apply(left,right,gain);
+            m.HipJcm.Apply(left,right,gain,GetHipFoldStrength(m.Profile));
         }
     }
 }

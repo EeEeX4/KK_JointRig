@@ -1,5 +1,51 @@
 # JointRig
 
+## 1.0.3 · KK & KKS
+
+### English
+
+#### Hip and thigh controls
+
+Open **Strength and clothing fit** in the JointRig panel. Both new sliders work globally or per character. They range from **0.00 to 1.00** and default to **1.00**, preserving the existing look.
+
+- Lower **Hip fold** to soften the crease under the buttock during high leg lifts or side splits. This slider has no effect when **Hip contour** is zero.
+- Lower **Thigh pull** to reduce stretching at the top of the thigh. Clothing weighted to the same hip and thigh bones follows the adjustment.
+
+Both sliders leave volume protection and backward leg extension correction intact.
+
+#### Fixes and compatibility
+
+- Fixed mixed-language labels in the JointRig panel when XUnity AutoTranslator is active. Other windows keep their translation settings.
+- Improved how JointRig restores joint corrections after body or stocking meshes are replaced. Shared meshes and helper bones still in use by another renderer are protected during cleanup.
+- Improved compatibility with third-party plugins.
+
+#### Upgrade
+
+Close the game, Studio and VR. Back up your DLL and configuration. Install only `KK_JointRig_1.0.3.zip` for KK or `KKS_JointRig_1.0.3.zip` for KKS. Merge the archive’s `BepInEx` folder into the game directory and keep `BepInEx/config/kk.kneerig.cfg`. Keep only one active JointRig DLL per game.
+
+### 中文
+
+#### 臀腿调节
+
+在 JointRig 面板展开“修正强度与衣物防穿模”。新增的两个滑条均可全局设置或按角色单独调整，范围 **0.00–1.00**，默认 **1.00**，保留原有效果。
+
+- **臀腿折纹强度**　高抬腿或向两侧分腿时，如果臀腿交界的折纹太深，可调低此项。“髋部凹陷矫正”为 0 时，此项不生效。
+- **腿根牵拉强度**　如果大腿根部显得拉伸过度，可调低此项。使用相同臀腿骨骼权重的衣物也会随之调整。
+
+这两项都不影响臀部体积保护和腿部后伸修正。
+
+#### 修复与兼容性
+
+- 修复开启 XUnity AutoTranslator 后，JointRig 面板混合显示多种语言的问题。其他窗口仍按原设置翻译。
+- 改进身体或丝袜网格替换后的关节补正恢复流程。清理时会保护仍在共享的网格和其他渲染器正在使用的辅助骨骼。
+- 增加第三方插件的兼容性。
+
+#### 升级方法
+
+关闭游戏、工作室和 VR，备份旧版 DLL 和配置。KK 请选择 `KK_JointRig_1.0.3.zip`，KKS 请选择 `KKS_JointRig_1.0.3.zip`。将安装包内的 `BepInEx` 文件夹合并到游戏目录，保留原配置 `BepInEx/config/kk.kneerig.cfg`。每个游戏只保留一个启用的 JointRig DLL。
+
+---
+
 ## 1.0.2 · KK & KKS
 
 ### English

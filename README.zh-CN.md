@@ -2,9 +2,9 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Koikatsu（KK）与 Koikatsu Sunshine（KKS）角色关节补正插件** · 1.0.2
+**Koikatsu（KK）与 Koikatsu Sunshine（KKS）角色关节补正插件** · 1.0.3
 
-[源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [发布说明](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[源码包](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/JointRig_1.0.3_source.zip) · [发布说明](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲时让膝前保留弧度、膝窝贴合，抬腿时减轻臀腿交界的凹陷，抬臂时让锁骨和肩膀自然跟随。贴身衣物也会随动作调整，减少肘尖穿出袖子、膝盖穿出丝袜等问题。
 
@@ -12,8 +12,8 @@ KK_JointRig 根据角色的体型和动作调整关节周围的轮廓。深蹲�
 
 | 游戏 | 下载 | 使用说明 | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [使用说明](使用说明.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [使用说明](docs/KKS/1.0/使用说明.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KK_JointRig_1.0.3.zip) | [使用说明](使用说明.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KKS_JointRig_1.0.3.zip) | [使用说明](docs/KKS/1.0/使用说明.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![深蹲时的膝前弧度与膝窝贴合](docs/1.0/squat-grid40-en.png)
 
@@ -86,13 +86,15 @@ KK_JointRig 先根据角色骨骼和网格确定关节的位置与周围形状�
 
 ## 强度怎么调
 
-六项强度默认都是 **1.0**。建议先暂停在问题姿势，每次只改一项，按 0.1 的幅度微调，再播放完整动作检查。点击数值可直接输入，按 Enter 确认、Esc 取消。
+八项强度默认都是 **1.0**。建议先暂停在问题姿势，每次只改一项，按 0.1 的幅度微调，再播放完整动作检查。点击数值可直接输入，按 Enter 确认、Esc 取消。
 
 | 面板选项 | 范围 | 调整建议 |
 | --- | --- | --- |
 | 锁骨联动强度 | 0–1.2 | 抬臂时耸肩明显就调低，肩膀跟随不足就调高 |
 | 膝前大腿凸起 | 0–1.5 | 屈膝时膝前太平就调高，出现鼓包就调低 |
 | 髋部凹陷矫正 | 0–1.0 | 臀腿过于饱满就调低。设为 0 只关闭表面矫正，髋部骨骼补正仍生效 |
+| 臀腿折纹强度 | 0–1.0 | 高抬腿或外展时折纹太深就调低。髋部凹陷矫正需大于 0。 |
+| 腿根牵拉强度 | 0–1.0 | 腿根被拉得太紧时调低。两项均保留臀部体积保护和后伸修正。 |
 | 内裤防穿模幅度 | 0–2.5 | 坐下或抬腿时检查裆部和裤脚内侧 |
 | 丝袜防穿模幅度 | 0–2.5 | 深屈膝时检查膝盖正面 |
 | 袖子防穿模幅度 | 0–2.5 | 抱臂时检查肘尖和两侧 |

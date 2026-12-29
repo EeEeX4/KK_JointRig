@@ -438,6 +438,7 @@ namespace KK_KneeRig
         {
             internal Mesh Mesh;
             internal int MeshId;
+            internal int HandedOffTo;
             internal SkinnedMeshRenderer Smr;
             internal Transform[] StockBones;
             // Some renderers retain an unused suffix outside the bind pose table.
@@ -448,6 +449,7 @@ namespace KK_KneeRig
             internal BoneWeight[] WorkingWeights;
             internal bool[] ExternalRows;
             internal int ExternalRevision;
+            internal StockSkinSnapshot Snapshot;
             internal int[] ArmMap;
             internal bool HasArmAliases;
             internal bool Live;
@@ -546,6 +548,7 @@ namespace KK_KneeRig
         {
             if (rec.Smr.sharedMesh != rec.Mesh || !MatchesKnownBoneOrder(rec, live)) return false;
             rec.Smr.bones = rec.CurrentBones;
+            Changed(rec, SkinChanges.Layout);
             return true;
         }
 
@@ -661,7 +664,8 @@ namespace KK_KneeRig
 
         private static bool HasHosieryLease(MeshRecord rec)
         {
-            return IsHosiery(rec.Smr) && HasLimbLease(rec, "KneeL", "KneeR");
+            return HasLimbLease(rec, "KneeL", "KneeR")
+                && (IsHosiery(rec.Smr) || IsCustomHosiery(rec.Smr, rec.StockBones, rec.StockWeights));
         }
 
         // An editor may copy the live skin, including our generated slots.
@@ -707,19 +711,21 @@ namespace KK_KneeRig
             // Do not re-enter ScanMeshOwners while it drains _retiredRecords.
             StartAudit(true);
             ScanScene();
-            if (!IsExclusiveInSnapshot(copy, smr) || DisplayMesh(smr) != copy) return;
+            if (!IsExclusiveInSnapshot(copy, smr) || DisplayMesh(smr) != copy || !NoFilterUsers(copy)) return;
             if (restore != null)
             {
                 WriteNativeWeights(copy, restore);
                 copy.bindposes = rec.StockBindposes;
             }
             smr.bones = rec.PaddedBones ?? rec.StockBones;
-            InvalidateBindings();
+            JointRigInterop.Queue(smr, copy, SkinChanges.BonesRestored, -1);
+            WatchReturn(smr, copy);
         }
 
         private static void RestoreAndDropRecord(MeshRecord rec)
         {
             if (!IsCurrentRecord(rec)) return;
+            if (MustDefer(rec)) { DeferReturn(rec); return; }
             Mesh mesh = rec.Mesh;
             bool hasSmr = rec.Smr != null && rec.Smr.sharedMesh == mesh;
             if (!hasSmr && rec.Smr != null)
@@ -729,6 +735,7 @@ namespace KK_KneeRig
                     DumpHistory.Record("MeshChange", rec.Smr, replacement, "RendererReplacedMesh",
                         rec.MeshId, rec.StockWeights.Length);
                 RestoreSkinCopy(rec, replacement);
+                RememberLoan(rec, replacement);
             }
             else if (hasSmr && DumpHistory.Enabled && mesh != null && mesh.vertexCount != rec.StockWeights.Length)
                 DumpHistory.Record("MeshChange", rec.Smr, mesh, "VertexCountMismatch", rec.MeshId, rec.StockWeights.Length);
@@ -740,10 +747,14 @@ namespace KK_KneeRig
                 if (canRestoreBones) MergeExternalRows(rec);
                 if (canRestoreBones && (BindposesMatch(rec.CurrentBindposes) || BindposesMatch(rec.StockBindposes)))
                 {
-                    WriteNativeWeights(mesh, rec.StockWeights);
+                    // FleshFit mirrors this setter to the display mesh before removing helpers.
+                    mesh.boneWeights = rec.StockWeights;
                     mesh.bindposes = rec.StockBindposes;
                     if (hasSmr)
+                    {
                         rec.Smr.bones = rec.PaddedBones ?? rec.StockBones;
+                        Changed(rec, SkinChanges.BonesRestored);
+                    }
                 }
                 else if (rec.Slots.Count > 0)
                 {
@@ -754,7 +765,7 @@ namespace KK_KneeRig
                     if (live != null && live.Length < maxValid) maxValid = live.Length;
                     if (WeightsInBounds(rec.StockWeights, maxValid))
                     {
-                        WriteNativeWeights(mesh, rec.StockWeights);
+                        mesh.boneWeights = rec.StockWeights;
                     }
                     if (hasSmr && live != null && live.Length > 0)
                     {
@@ -822,6 +833,7 @@ namespace KK_KneeRig
             }
             rec.Live = false;
             _meshRecords.Remove(rec.MeshId);
+            Changed(rec, SkinChanges.Dropped);
         }
 
         private static bool IsCurrentRecord(MeshRecord rec)
@@ -925,15 +937,23 @@ namespace KK_KneeRig
                 | RigRegions.HipL | RigRegions.HipR)) == 0)
                 return;
 
-            SkinnedMeshRenderer[] smrs = meshRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] smrs = SkinCandidates.Read(meshRoot);
             if (smrs == null) return;
+            // Keep siblings stable while resolving the body's prior lease first.
+            int bodyIndex = FindBodyRenderer(smrs);
+            if (bodyIndex > 0)
+            {
+                SkinnedMeshRenderer primary = smrs[bodyIndex];
+                Array.Copy(smrs, 0, smrs, 1, bodyIndex);
+                smrs[0] = primary;
+            }
 
             for (int si = 0; si < smrs.Length; si++)
             {
                 SkinnedMeshRenderer smr = smrs[si];
                 if (smr == null) continue;
                 Mesh mesh = smr.sharedMesh;
-                if (mesh == null || _meshRecords.ContainsKey(mesh.GetInstanceID())) continue;
+                if (mesh == null || IsPending(mesh) || _meshRecords.ContainsKey(mesh.GetInstanceID())) continue;
 
                 // An immediate toggle can precede even the first ownership scan.
                 // Retire the previous lease before the lossy orphan fallback.
@@ -947,6 +967,7 @@ namespace KK_KneeRig
                     break;
                 }
                 if (previous != null) RestoreAndDropRecord(previous);
+                if (LoanFor(smr) != null || IsPending(mesh)) continue;
 
                 Transform[] bones = smr.bones;
                 if (bones == null || bones.Length == 0) continue;
@@ -1054,7 +1075,7 @@ namespace KK_KneeRig
                             bw[v] = w;
                             bwChanged = true;
                         }
-                        if (bwChanged) WriteNativeWeights(mesh, bw);
+                        if (bwChanged) mesh.boneWeights = bw;
                     }
                 }
 
@@ -1181,6 +1202,40 @@ namespace KK_KneeRig
             return true;
         }
 
+        // During replacement the visible mesh is already the successor.
+        // Classify only from the original record, never its bent helper rows.
+        private static bool IsCustomHosiery(SkinnedMeshRenderer smr, Transform[] bones, BoneWeight[] rows)
+        {
+            Transform slot = smr.transform;
+            while (slot != null && !string.Equals(slot.name, "ct_socks", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(slot.name, "ct_panst", StringComparison.OrdinalIgnoreCase)) slot = slot.parent;
+            if (slot == null || bones == null || rows == null) return false;
+            int[] tags = new int[bones.Length];
+            for (int i = 0; i < bones.Length; i++)
+            {
+                if (bones[i] == null) continue;
+                string n = bones[i].name;
+                if (!n.StartsWith("cf_s_", StringComparison.OrdinalIgnoreCase)
+                    && !n.StartsWith("cf_j_", StringComparison.OrdinalIgnoreCase)
+                    && !n.StartsWith("cf_d_", StringComparison.OrdinalIgnoreCase)) continue;
+                int side = n.EndsWith("_L", StringComparison.OrdinalIgnoreCase) ? 0 :
+                    n.EndsWith("_R", StringComparison.OrdinalIgnoreCase) ? 2 : -1;
+                if (side < 0) continue;
+                if (n.IndexOf("thigh", 5, StringComparison.OrdinalIgnoreCase) == 5) tags[i] = 1 << side;
+                if (n.IndexOf("leg", 5, StringComparison.OrdinalIgnoreCase) == 5) tags[i] = 2 << side;
+            }
+            int span = 0;
+            for (int i = 0; i < rows.Length; i++)
+                for (int k = 0; k < 4; k++)
+                {
+                    int b = SlotBone(rows[i], k);
+                    if ((uint)b >= (uint)tags.Length || SlotWeightAt(rows[i], k) <= 0.01f) continue;
+                    span |= tags[b];
+                    if ((span & 3) == 3 || (span & 12) == 12) return true;
+                }
+            return false;
+        }
+
         private static bool IsHosiery(SkinnedMeshRenderer smr)
         {
             string name = smr.name;
@@ -1237,7 +1292,7 @@ namespace KK_KneeRig
         {
             if (bound <= 0 || bound >= bones.Length || weights == null || weights.Length != mesh.vertexCount)
                 return false;
-            if (!IsHosiery(smr)) return false;
+            if (!IsHosiery(smr) && !IsCustomHosiery(smr, bones, weights)) return false;
             for (int i = bound; i < bones.Length; i++)
                 if (bones[i] != null) return false;
             for (int i = 0; i < bound; i++)
@@ -1293,107 +1348,76 @@ namespace KK_KneeRig
                 || n.StartsWith("cf_dd_", StringComparison.Ordinal);
         }
 
-        internal static void PlanRegionSlots(MeshRecord rec, string regionKey,
-            bool allowReuse, int[] avoidIndices, out int fIdx, out int bIdx, out bool reusedSlots)
+        // A pair is all-or-nothing. The elbow tip may use a third free slot
+        // or be appended after the pair. Never renumber an existing lease.
+        internal static RegionSlot PlanSlots(MeshRecord rec, string regionKey, bool allowReuse,
+            int[] avoidIndices, int requested, out int first, out int second, out int tip, out bool reused)
         {
             RegionSlot existing = rec.FindSlot(regionKey);
             if (existing != null)
             {
-                fIdx = existing.FIdx;
-                bIdx = existing.BIdx;
-                reusedSlots = existing.ReusedSlots;
-                return;
+                first = existing.FIdx;
+                second = existing.BIdx;
+                tip = existing.TipIdx;
+                reused = existing.ReusedSlots;
+                return existing;
             }
 
             int n = rec.CurrentBones.Length;
-            reusedSlots = false;
+            first = second = tip = -1;
             if (allowReuse && rec.StockBones.Length > 200)
             {
-                bool[] slotUsed = new bool[n];
-                BoneWeight[] sbw = rec.StockWeights;
-                BoneWeight[] wbw = rec.WorkingWeights;
-                for (int v = 0; v < sbw.Length; v++)
+                bool[] used = new bool[n];
+                for (int v = 0; v < rec.StockWeights.Length; v++)
                 {
-                    MarkUsedSlots(sbw[v], slotUsed, n);
-                    MarkUsedSlots(wbw[v], slotUsed, n);
+                    MarkUsedSlots(ref rec.StockWeights[v], used, n);
+                    MarkUsedSlots(ref rec.WorkingWeights[v], used, n);
                 }
-                int f0 = -1;
-                int f1 = -1;
-                for (int i = 0; i < n && (f0 < 0 || f1 < 0); i++)
+                if (avoidIndices != null)
+                    foreach (int i in avoidIndices)
+                        if ((uint)i < (uint)n) used[i] = true;
+
+                int found = 0;
+                for (int i = 0; i < n && found < requested; i++)
                 {
-                    if (slotUsed[i] || rec.IsIndexReservedByOther(i, regionKey)) continue;
-                    bool avoid = false;
-                    if (avoidIndices != null)
-                    {
-                        for (int a = 0; a < avoidIndices.Length; a++)
-                        {
-                            if (avoidIndices[a] == i) { avoid = true; break; }
-                        }
-                    }
-                    if (avoid) continue;
-                    Transform bt = rec.CurrentBones[i];
-                    if (IsReservedAnatomicalBone(bt)) continue;
-                    if (f0 < 0) f0 = i;
-                    else if (f1 < 0) f1 = i;
-                }
-                if (f0 >= 0 && f1 >= 0)
-                {
-                    reusedSlots = true;
-                    fIdx = f0;
-                    bIdx = f1;
-                    return;
+                    if (used[i] || rec.IsIndexReservedByOther(i, regionKey)
+                        || IsReservedAnatomicalBone(rec.CurrentBones[i])) continue;
+                    if (found == 0) first = i;
+                    else if (found == 1) second = i;
+                    else tip = i;
+                    found++;
                 }
             }
-            fIdx = n;
-            bIdx = n + 1;
+
+            reused = requested == 1 ? first >= 0 : second >= 0;
+            if (!reused)
+            {
+                first = n;
+                if (requested >= 2) second = n + 1;
+            }
+            if (requested == 3 && tip < 0)
+            {
+                int append = reused ? n : n + 2;
+                if (append < 255) tip = append;
+            }
+            return null;
         }
 
-        internal static void PlanSingleRegionSlot(MeshRecord rec, string regionKey,
-            bool allowReuse, int[] avoidIndices, out int fIdx, out bool reusedSlot)
+        internal static void PlanRegionSlots(MeshRecord rec, string key, bool allowReuse,
+            int[] avoid, out int first, out int second, out bool reused)
         {
-            RegionSlot existing = rec.FindSlot(regionKey);
-            if (existing != null)
-            {
-                fIdx = existing.FIdx;
-                reusedSlot = existing.ReusedSlots;
-                return;
-            }
-
-            int n = rec.CurrentBones.Length;
-            reusedSlot = false;
-            if (allowReuse && rec.StockBones.Length > 200)
-            {
-                bool[] slotUsed = new bool[n];
-                BoneWeight[] sbw = rec.StockWeights;
-                BoneWeight[] wbw = rec.WorkingWeights;
-                for (int v = 0; v < sbw.Length; v++)
-                {
-                    MarkUsedSlots(sbw[v], slotUsed, n);
-                    MarkUsedSlots(wbw[v], slotUsed, n);
-                }
-                for (int i = 0; i < n; i++)
-                {
-                    if (slotUsed[i] || rec.IsIndexReservedByOther(i, regionKey)) continue;
-                    bool avoid = false;
-                    if (avoidIndices != null)
-                    {
-                        for (int a = 0; a < avoidIndices.Length; a++)
-                        {
-                            if (avoidIndices[a] == i) { avoid = true; break; }
-                        }
-                    }
-                    if (avoid) continue;
-                    Transform bt = rec.CurrentBones[i];
-                    if (IsReservedAnatomicalBone(bt)) continue;
-                    reusedSlot = true;
-                    fIdx = i;
-                    return;
-                }
-            }
-            fIdx = n;
+            int unused;
+            PlanSlots(rec, key, allowReuse, avoid, 2, out first, out second, out unused, out reused);
         }
 
-        private static void MarkUsedSlots(BoneWeight wv, bool[] used, int n)
+        internal static void PlanSingleRegionSlot(MeshRecord rec, string key, bool allowReuse,
+            int[] avoid, out int first, out bool reused)
+        {
+            int second, tip;
+            PlanSlots(rec, key, allowReuse, avoid, 1, out first, out second, out tip, out reused);
+        }
+
+        private static void MarkUsedSlots(ref BoneWeight wv, bool[] used, int n)
         {
             if (wv.weight0 > 0f && wv.boneIndex0 >= 0 && wv.boneIndex0 < n) used[wv.boneIndex0] = true;
             if (wv.weight1 > 0f && wv.boneIndex1 >= 0 && wv.boneIndex1 < n) used[wv.boneIndex1] = true;
@@ -1435,7 +1459,7 @@ namespace KK_KneeRig
             edit.Slot = slot;
 
             // A weight-only region never reserves or rewrites bind slots.
-            if (edit.OtherHipWeights != null) return true;
+            if (edit.OtherHipWeights != null) { Changed(rec, SkinChanges.Layout); return true; }
             int needLen = Math.Max(edit.UpperSlopeIdx, Math.Max(Math.Max(edit.TipIdx, edit.RidgeIdx), Math.Max(fIdx, bIdx))) + 1;
             ArmSkinPair pair = edit.UpperArm;
             if (pair != null)
@@ -1480,6 +1504,7 @@ namespace KK_KneeRig
             }
             rec.Mesh.bindposes = rec.CurrentBindposes;
             rec.Smr.bones = rec.CurrentBones;
+            Changed(rec, SkinChanges.Layout);
             return true;
         }
 
@@ -1544,6 +1569,7 @@ namespace KK_KneeRig
             if (slot.BIdx >= 0) RestoreSlot(rec, slot.BIdx);
             rec.Mesh.bindposes = rec.CurrentBindposes;
             rec.Smr.bones = rec.CurrentBones;
+            Changed(rec, SkinChanges.Layout);
         }
 
         private static void RestoreSlot(MeshRecord rec, int index)
@@ -1663,7 +1689,7 @@ namespace KK_KneeRig
             _sceneScanned = false;
         }
 
-        private static void ObserveRenderer(SkinnedMeshRenderer smr)
+        internal static void ObserveRenderer(SkinnedMeshRenderer smr)
         {
             if (smr == null) return;
             int id = smr.GetInstanceID();
@@ -1838,24 +1864,25 @@ namespace KK_KneeRig
             MeshSource.PurgeDeadMeshCache();
         }
 
-        private static bool MatchesSnapshotOwner(Mesh mesh, SkinnedMeshRenderer smr)
-        {
-            if (mesh == null || !mesh.isReadable || smr == null || smr.sharedMesh != mesh) return false;
-            SkinnedMeshRenderer owner;
-            return _sceneMeshOwner.TryGetValue(mesh.GetInstanceID(), out owner) && SameObject(owner, smr);
-        }
-
+        // FleshFit redirects this getter and ScanScene to the same source mesh.
+        // Keep the getter here and never start another scan inside ScanMeshOwners.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         private static bool IsExclusiveInSnapshot(Mesh mesh, SkinnedMeshRenderer smr)
         {
-            // This path also runs inside ScanMeshOwners, so never initiate another scan.
+            if (mesh == null) return false;
+            int id = mesh.GetInstanceID();
             int count;
-            return mesh != null && _sceneMeshRefCount.TryGetValue(mesh.GetInstanceID(), out count)
-                && count == 1 && MatchesSnapshotOwner(mesh, smr);
+            SkinnedMeshRenderer owner;
+            return _sceneMeshRefCount.TryGetValue(id, out count) && count == 1
+                && mesh.isReadable && smr != null && smr.sharedMesh == mesh
+                && _sceneMeshOwner.TryGetValue(id, out owner) && SameObject(owner, smr);
         }
 
         internal static bool IsExclusiveMeshOwner(Mesh mesh, SkinnedMeshRenderer smr)
         {
-            return CountMeshUsers(mesh) == 1 && MatchesSnapshotOwner(mesh, smr);
+            if (mesh == null || IsPending(mesh)) return false;
+            if (!_sceneScanned) ScanMeshOwners();
+            return IsExclusiveInSnapshot(mesh, smr);
         }
 
         // Clone a shared AssetBundle garment mesh (never o_body_a) so each character
@@ -1876,14 +1903,26 @@ namespace KK_KneeRig
             for (int i = 0; i < bones.Length; i++)
                 if (bones[i] != null && bones[i].name.StartsWith("KB_", StringComparison.Ordinal)) return false;
 
-            // If another character currently owns a live MeshRecord on this shared mesh,
-            // restore it back to stock BEFORE cloning so the clone never inherits KB_* bone indices.
-            int oldId = src.GetInstanceID();
+            // A second wearer may arrive after the first has been patched.
+            // Recover into the detached clone only. Never reset the other wearer.
             MeshRecord activeRec;
-            if (_meshRecords.TryGetValue(oldId, out activeRec))
-                RestoreAndDropRecord(activeRec);
-
-            Matrix4x4[] srcBp = src.bindposes;
+            int oldId = src.GetInstanceID();
+            if (!_meshRecords.TryGetValue(oldId, out activeRec))
+                for (int i = 0; i < _pendingReturns.Count; i++)
+                    if (_pendingReturns[i].Mesh == src) { activeRec = _pendingReturns[i]; break; }
+            BoneWeight[] cleanRows = null;
+            Matrix4x4[] srcBp;
+            if (activeRec != null)
+            {
+                if (activeRec.Smr == smr || activeRec.Mesh != src) return false;
+                src.GetBindposes(_bindposeScratch);
+                if (!BindposesMatch(activeRec.CurrentBindposes) || ReadNativeRows(src) != src.vertexCount)
+                    return false;
+                cleanRows = RecoverCopiedRows(activeRec);
+                if (cleanRows == null) return false;
+                srcBp = activeRec.StockBindposes;
+            }
+            else srcBp = src.bindposes;
             if (srcBp == null || (srcBp.Length != bones.Length &&
                 !HasUnusedBodyTail(smr, src, bones, srcBp.Length, null) &&
                 !HasEmptyHosieryTail(smr, bones, srcBp.Length, src.boneWeights, src))) return false;
@@ -1894,6 +1933,11 @@ namespace KK_KneeRig
             Mesh clone = UnityEngine.Object.Instantiate(src);
             if (clone == null) return false;
             clone.name = src.name + "_KKClone";
+            if (cleanRows != null)
+            {
+                WriteNativeWeights(clone, cleanRows);
+                clone.bindposes = srcBp;
+            }
 
             // Unity 5.6 Instantiate(Mesh) can drop BlendShapes; copy them explicitly if present.
             if (bsCount > 0 && clone.blendShapeCount != bsCount)
@@ -1922,7 +1966,11 @@ namespace KK_KneeRig
             smr.bones = bones;
             smr.rootBone = rootBone;
             smr.localBounds = bounds;
-            if (bsWeights != null) RigBlendShapes.Restore(smr, clone, bsWeights);
+            if (bsWeights != null)
+            {
+                RigBlendShapes.Restore(smr, clone, bsWeights);
+                JointRigInterop.Queue(smr, clone, SkinChanges.Shapes, -1);
+            }
 
             _ownedClones.Add(new OwnedCloneRecord
             {
@@ -1999,6 +2047,8 @@ namespace KK_KneeRig
             {
                 _smrScratch.Clear();
                 root.GetComponentsInChildren<SkinnedMeshRenderer>(true, _smrScratch);
+                // Count every renderer for ownership, but exclude private
+                // bakers from the signature without compacting a second list.
                 ObserveRenderers(_smrScratch);
                 unchecked
                 {
@@ -2007,7 +2057,9 @@ namespace KK_KneeRig
                     {
                         SkinnedMeshRenderer smr = _smrScratch[i];
                         if (smr == null) continue;
-                        int m = smr.sharedMesh != null ? smr.sharedMesh.GetInstanceID() : 0;
+                        if (SkinCandidates.IsProxy(smr)) { sum -= 1000003; continue; }
+                        Mesh current = smr.sharedMesh;
+                        int m = current != null ? current.GetInstanceID() : 0;
                         sum += (smr.GetInstanceID() * 397) ^ m;
                     }
                     // A reused instance ID must never return the old root's
@@ -2281,7 +2333,7 @@ namespace KK_KneeRig
                     {
                         try
                         {
-                            if (DisplayMesh(c.Smr) != c.CloneMesh) continue;
+                            if (DisplayMesh(c.Smr) != c.CloneMesh || IsPending(c.OriginalMesh)) continue;
                             var saved = RigBlendShapes.Capture(c.Smr, c.CloneMesh, RigBlendShapes.Owns, false);
                             c.Smr.sharedMesh = c.OriginalMesh;
                             if (c.OriginalBones != null) c.Smr.bones = c.OriginalBones;
@@ -2311,11 +2363,21 @@ namespace KK_KneeRig
         }
 
 
-        internal static bool ShouldThrottleBuild(bool hasBuilt, int editCount, int lastBuildFrame)
+        internal static bool ShouldThrottleBuild(bool hasBuilt, List<Edit> edits, int lastBuildFrame)
         {
             int elapsed = Time.frameCount - lastBuildFrame;
-            return (editCount > 0 && elapsed < 5)
-                || (hasBuilt && editCount == 0 && elapsed < 60);
+            if (edits.Count == 0) return hasBuilt && elapsed < 60;
+            if (elapsed >= 5) return false;
+            // A verified successor is ready now. Keep throttling retries for
+            // incomplete outfits or arbitrary renderer churn.
+            for (int i = 0; i < edits.Count; i++)
+            {
+                MeshRecord rec = edits[i].Record;
+                if (rec == null || rec.HandedOffTo == 0 || rec.Smr == null) continue;
+                Mesh current = rec.Smr.sharedMesh;
+                if (current != null && current.GetInstanceID() == rec.HandedOffTo) return false;
+            }
+            return true;
         }
 
         internal static int FindBodyRenderer(SkinnedMeshRenderer[] all)
@@ -2338,7 +2400,7 @@ namespace KK_KneeRig
             for (int i = 0; i < transientSkips.Count; i++)
             {
                 SkinnedMeshRenderer smr = transientSkips[i];
-                if (smr == null) continue;
+                if (smr == null || SkinCandidates.IsProxy(smr)) continue;
                 Mesh m = smr.sharedMesh;
                 MeshRecord rec;
                 Transform[] bones;

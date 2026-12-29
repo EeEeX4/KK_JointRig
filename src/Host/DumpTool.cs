@@ -102,7 +102,9 @@ namespace KK_KneeRig
                     + " garmentAntiClipGain=" + FmtCfg(KneeRigPlugin.GarmentAntiClipGain)
                     + " elbowAntiClipGain=" + FmtCfg(KneeRigPlugin.ElbowAntiClipGain)
                     + " thighShelfGain=" + FmtCfg(KneeRigPlugin.ThighShelfGain)
-                    + " hipJcmGain=" + FmtCfg(KneeRigPlugin.HipJcmGain));
+                    + " hipJcmGain=" + FmtCfg(KneeRigPlugin.HipJcmGain)
+                    + " hipFoldStrength=" + FmtCfg(KneeRigPlugin.HipFoldStrength)
+                    + " hipPullStrength=" + FmtCfg(KneeRigPlugin.HipPullStrength));
                 sb.AppendLine("CFG kneeFoldGain=" + FmtCfg(KneeRigPlugin.KneeFoldGain)
                     + " kneeRearFit=" + FmtBoolCfg(KneeRigPlugin.KneeRearFit)
                     + " kneeCreaseFit=" + FmtBoolCfg(KneeRigPlugin.KneeCreaseFit)

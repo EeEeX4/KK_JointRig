@@ -93,6 +93,7 @@ namespace KK_KneeRig
 
             _smrScratch.Clear();
             meshRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true, _smrScratch);
+            SkinCandidates.Compact(_smrScratch);
 
             // Prune destroyed or replaced renderers
             for (int i = _entries.Count - 1; i >= 0; i--)
@@ -122,7 +123,7 @@ namespace KK_KneeRig
             _smrScratch.Clear();
         }
 
-        public void Apply(HcMath.HcHipSiriDeltas left, HcMath.HcHipSiriDeltas right, float gain)
+        public void Apply(HcMath.HcHipSiriDeltas left, HcMath.HcHipSiriDeltas right, float gain, float foldStrength)
         {
             if (_entries.Count == 0) return;
             // Hard clamp to [0, 1.0]: tables are calibrated at 100% (1.0); legacy configs with gain=2.0
@@ -133,8 +134,8 @@ namespace KK_KneeRig
             float wAbdR = AbductionWeight(right, g);
             float wDeepL = 100f * g * left.PosteriorLoad;
             float wDeepR = 100f * g * right.PosteriorLoad;
-            Vector4 foldL = FoldWeights(left.ExtDeg, left.RawFlexDeg, left.RawAbdDeg, g);
-            Vector4 foldR = FoldWeights(right.ExtDeg, right.RawFlexDeg, right.RawAbdDeg, g);
+            Vector4 foldL = FoldWeights(left.ExtDeg, left.RawFlexDeg, left.RawAbdDeg, g, foldStrength);
+            Vector4 foldR = FoldWeights(right.ExtDeg, right.RawFlexDeg, right.RawAbdDeg, g, foldStrength);
 
             for (int i = 0; i < _entries.Count; i++)
             {

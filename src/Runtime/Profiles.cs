@@ -30,6 +30,8 @@ namespace KK_KneeRig
         public float ElbowAntiClipGain;
         public float ThighShelfGain;
         public float HipJcmGain;
+        public float HipFoldStrength = 1f;
+        public float HipPullStrength = 1f;
 
         public static CharacterProfile FromGlobal()
         {
@@ -48,6 +50,10 @@ namespace KK_KneeRig
                 ? KneeRigPlugin.ThighShelfGain.Value : 1.0f;
             p.HipJcmGain = KneeRigPlugin.HipJcmGain != null
                 ? KneeRigPlugin.HipJcmGain.Value : 1.0f;
+            p.HipFoldStrength = KneeRigPlugin.HipFoldStrength != null
+                ? KneeRigPlugin.HipFoldStrength.Value : 1.0f;
+            p.HipPullStrength = KneeRigPlugin.HipPullStrength != null
+                ? KneeRigPlugin.HipPullStrength.Value : 1.0f;
             return p;
         }
     }
@@ -192,6 +198,20 @@ namespace KK_KneeRig
             if (profile != null) return SafeFinite(profile.HipJcmGain, 1.0f);
             return KneeRigPlugin.HipJcmGain != null
                 ? SafeFinite(KneeRigPlugin.HipJcmGain.Value, 1.0f) : 1.0f;
+        }
+
+        private static float GetHipFoldStrength(CharacterProfile profile)
+        {
+            if (profile != null) return Mathf.Clamp01(SafeFinite(profile.HipFoldStrength, 1.0f));
+            return KneeRigPlugin.HipFoldStrength != null
+                ? SafeFinite(KneeRigPlugin.HipFoldStrength.Value, 1.0f) : 1.0f;
+        }
+
+        private static float GetHipPullStrength(CharacterProfile profile)
+        {
+            if (profile != null) return Mathf.Clamp01(SafeFinite(profile.HipPullStrength, 1.0f));
+            return KneeRigPlugin.HipPullStrength != null
+                ? SafeFinite(KneeRigPlugin.HipPullStrength.Value, 1.0f) : 1.0f;
         }
 
         internal struct CharacterChoice

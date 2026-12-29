@@ -23,7 +23,7 @@ namespace KK_KneeRig
             PoseWeights.Write(smr, visible, left ? FoldEarlyL : FoldEarlyR, weights.w);
         }
 
-        private static Vector4 FoldWeights(float ext, float flex, float abd, float gain)
+        private static Vector4 FoldWeights(float ext, float flex, float abd, float gain, float strength)
         {
             // ExtDeg is already soft-clamped above 35 degrees. Use swing,
             // not twist. The side split takes over instead of adding two full poses.
@@ -40,7 +40,12 @@ namespace KK_KneeRig
                     * (1f - 0.73f * HcMath.Smooth01((ext - 22f) / 15f))
                     * (1f - HcMath.Smooth01((abd - 14f) / 34f));
             }
-            return new Vector4(back * sagittal, front * sagittal, wide, early * sagittal) * (100f * gain);
+            // Scale after mixing so the rear and early channels retain their
+            // original contribution even in combined abduction/extension poses.
+            Vector4 weights = new Vector4(back * sagittal, front * sagittal, wide, early * sagittal) * (100f * gain);
+            weights.y *= strength;
+            weights.z *= strength;
+            return weights;
         }
 
         // Cubic B-spline controls in right thigh bind space, in millimetres.

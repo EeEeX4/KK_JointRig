@@ -264,6 +264,7 @@ namespace KK_KneeRig
             bool refreshOwners = true;
             _smrScratch.Clear();
             map.MeshRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true, _smrScratch);
+            SkinCandidates.Compact(_smrScratch);
             HcSkin.ObserveRenderers(_smrScratch);
             int crotchCount = 0, kneeCount = 0, elbowCount = 0;
             for (int i = 0; i < _smrScratch.Count; i++)

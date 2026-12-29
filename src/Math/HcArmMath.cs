@@ -74,7 +74,7 @@ namespace KK_KneeRig
 
     // Per-arm bind-space landmarks. Same matcher and constraint in the Studio
     // driver and the offline rig. No vertex indices are assumed across bodies.
-    internal sealed class HcElbowProfile
+    internal sealed partial class HcElbowProfile
     {
         // Three upper rim points, four forearm points from shaft to fold,
         // then the upper shaft and the adjacent lateral fold edge.

@@ -238,6 +238,8 @@ namespace KK_KneeRig
             Sleeves,
             Thigh,
             Hip,
+            HipFold,
+            HipPull,
             Export,
             Stop,
             HistoryOn,
@@ -356,6 +358,8 @@ namespace KK_KneeRig
             { "袖子防穿模幅度", "Sleeves", "袖の補正", "소매 보정" }, // Sleeves
             { "膝前大腿凸起", "Thigh above knee", "膝上のふくらみ", "무릎 위 볼륨" }, // Thigh
             { "髋部凹陷矫正", "Hip contour", "腰のくぼみ補正", "골반 윤곽 보정" }, // Hip
+            { "臀腿折纹强度", "Hip fold", "お尻のしわ", "엉덩이 주름" }, // HipFold
+            { "腿根牵拉强度", "Thigh pull", "脚の付け根の引き", "허벅지 당김" }, // HipPull
             { "导出 Dump", "Export dump", "Dump 出力", "덤프 내보내기" }, // Export
             { "停止并保存", "Stop & save", "停止して保存", "중지 및 저장" }, // Stop
             { "常驻记录：开", "History on", "履歴オン", "기록 켜짐" }, // HistoryOn

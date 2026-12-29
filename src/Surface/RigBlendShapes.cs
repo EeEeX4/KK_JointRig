@@ -28,7 +28,7 @@ namespace KK_KneeRig
         internal static void ClearCharacter(Transform root)
         {
             if (root == null) return;
-            foreach (SkinnedMeshRenderer smr in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            foreach (SkinnedMeshRenderer smr in SkinCandidates.Read(root))
                 ClearOwned(smr, HcSkin.DisplayMesh(smr));
         }
 
@@ -88,6 +88,7 @@ namespace KK_KneeRig
             smr.rootBone = root;
             smr.localBounds = bounds;
             Restore(smr, mesh, stockWeights);
+            JointRigInterop.Queue(smr, mesh, SkinChanges.Shapes, -1);
         }
 
         internal static void Restore(SkinnedMeshRenderer smr, Mesh mesh, Dictionary<string, float> weights)

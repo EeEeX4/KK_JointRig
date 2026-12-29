@@ -9,6 +9,7 @@ using UnityEngine;
 namespace KK_KneeRig
 {
     [BepInPlugin(Guid, PluginName, PluginVersion)]
+    [BepInDependency(FleshSqueezeAdapter.PluginId, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("marco.kkapi", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("KKABMX.Core", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("codex.koikatumanager.thighphysicscontroller", BepInDependency.DependencyFlags.SoftDependency)]
@@ -24,7 +25,7 @@ namespace KK_KneeRig
     public partial class KneeRigPlugin : BaseUnityPlugin
     {
         public const string Guid = "kk.kneerig";
-        internal const string PluginVersion = "1.0.2";
+        internal const string PluginVersion = "1.0.3";
 #if KKS
         internal const string PluginName = "KKS_JointRig";
         internal const string ApiName = "KKSAPI";
@@ -44,6 +45,7 @@ namespace KK_KneeRig
         internal static ConfigEntry<float> AutoClavicleStrength;
         internal static ConfigEntry<float> CrotchAntiClipGain, GarmentAntiClipGain, ElbowAntiClipGain;
         internal static ConfigEntry<float> KneeFoldGain, ThighShelfGain, HipJcmGain;
+        internal static ConfigEntry<float> HipFoldStrength, HipPullStrength;
         // The surface solver uses Clamp01. Share its range with config, sliders and numeric edits.
         private static readonly AcceptableValueRange<float> HipGainRange = new AcceptableValueRange<float>(0f, 1f);
         internal static ConfigEntry<bool> KneeRearFit, KneeCreaseFit, KneeSmoothMotion, KneeRearContour;
@@ -205,6 +207,8 @@ namespace KK_KneeRig
             KneeRearContour = BindInternal("rig", "KneeRearContour", true, Tr(Msg.RearShapeCfg));
             ThighShelfGain = BindInternal("rig", "ThighShelfGain", 1f, Tr(Msg.Thigh));
             HipJcmGain = BindInternal("rig", "HipJcmGain", 1f, Tr(Msg.Hip), HipGainRange);
+            HipFoldStrength = BindInternal("rig", "HipFoldStrength", 1f, Tr(Msg.HipFold), HipGainRange);
+            HipPullStrength = BindInternal("rig", "HipPullStrength", 1f, Tr(Msg.HipPull), HipGainRange);
             FrontFit = BindInternal("knee.front", "SurfaceFit", 1f, Tr(Msg.FitCfg));
             FrontShelf = BindInternal("knee.front", "Shelf", 1f, Tr(Msg.ShelfCfg));
             FrontSize = BindInternal("knee.front", "Size", 1f, Tr(Msg.SizeCfg));
@@ -230,6 +234,7 @@ namespace KK_KneeRig
         private void Awake()
         {
             Log = Logger;
+            MeshHandoffV1.MainThread = System.Threading.Thread.CurrentThread.ManagedThreadId;
             BindLanguage();
             BindJointSettings();
             HcSkin.SetPluginScene(gameObject.scene);
@@ -311,6 +316,7 @@ namespace KK_KneeRig
                 TryPatchSoma(harmony);
                 TryPatchTimeline(harmony);
                 TryPatchKkpePaths(harmony);
+                FleshSqueezeAdapter.Install(harmony);
             }
             catch (Exception e)
             {
@@ -351,6 +357,8 @@ namespace KK_KneeRig
             if (float.IsNaN(ElbowAntiClipGain.Value) || float.IsInfinity(ElbowAntiClipGain.Value)) ElbowAntiClipGain.Value = 1f;
             if (float.IsNaN(ThighShelfGain.Value) || float.IsInfinity(ThighShelfGain.Value)) ThighShelfGain.Value = 1f;
             if (float.IsNaN(HipJcmGain.Value) || float.IsInfinity(HipJcmGain.Value)) HipJcmGain.Value = 1f;
+            if (float.IsNaN(HipFoldStrength.Value) || float.IsInfinity(HipFoldStrength.Value)) HipFoldStrength.Value = 1f;
+            if (float.IsNaN(HipPullStrength.Value) || float.IsInfinity(HipPullStrength.Value)) HipPullStrength.Value = 1f;
             if (float.IsNaN(KneeFoldGain.Value) || float.IsInfinity(KneeFoldGain.Value)) KneeFoldGain.Value = 1f;
         }
 
@@ -362,6 +370,8 @@ namespace KK_KneeRig
 
         private void Update()
         {
+            HcSkin.ServiceReturns(false);
+            JointRigInterop.Dispatch();
             if (!KneeReference.InStudio && _panelShortcut.Value.IsDown())
                 TogglePanel();
             if (!ShowPanel.Value)
@@ -380,6 +390,9 @@ namespace KK_KneeRig
 
         private void OnDestroy()
         {
+            JointRigInterop.Shutdown();
+            MeshHandoffV1.MainThread = 0;
+            FleshSqueezeAdapter.Reset();
             if (ShowPanel != null) ShowPanel.SettingChanged -= OnPanelVisibilityChanged;
             _sliderRetryAfter = 0f;
             FinishPanelInput();
@@ -396,6 +409,7 @@ namespace KK_KneeRig
             }
             RigDriver.Shutdown();
             HcSkin.ClearSharedCache();
+            HcSkin.ServiceReturns(true);
             MeshSource.ClearMeshCache();
             if (_panelFont != null) Destroy(_panelFont);
             if (_toolbarIcon != null) Destroy(_toolbarIcon);

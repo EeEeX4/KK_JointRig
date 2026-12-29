@@ -1,4 +1,4 @@
-KKS_JointRig 1.0.2  |  English
+KKS_JointRig 1.0.3  |  English
 For Koikatsu Sunshine (KKS) only. Works in the main game, character editor and Studio.
 KKS_JointRig detects standard KKS male and female rigs automatically. No extra setup is needed.
 
@@ -23,13 +23,16 @@ Using corrections
 • Under Target, choose Global or a character. Click joints on the diagram to toggle them. L and R refer to the character’s own left and right. Individual settings last until the character is reloaded. Click Reset to return to global settings.
 
 Strength and clothing fit
-Choose a Target and pause on the pose you want to fix. All six values default to 1.0. Try changing one value at a time by 0.1, then play the motion to check it. Click a number to type a value such as 1.2. Press Enter to apply or Esc to cancel. Enter 1 to restore that setting’s default.
+Choose a Target and pause on the pose you want to fix. All eight values default to 1.0. Try changing one value at a time by 0.1, then play the motion to check it. Click a number to type a value such as 0.8. Press Enter to apply or Esc to cancel. Enter 1 to restore that setting’s default.
 
 Body shape
 • Clavicle motion (0–1.2) — Enable the clavicle on the relevant side. Lower the value if the shoulder shrugs too high as the arm rises. Raise it if the shoulder barely moves. Use − / + for steps of 0.1, or hold Shift for steps of 0.5.
 • Keep wrist in place when bending elbow (on by default) — Helps keep the wrist in its posed position as the clavicle moves. Enable it if the hand drifts.
 • Thigh above knee (0–1.5) — Enable the corresponding knee. This shapes the transition from the lower thigh to the front of the bent knee. Raise it for a flat contour or lower it for a bulge. It does not control contact behind the knee.
 • Hip contour (0–1.0, default 1.0) — Enable the corresponding hip. This smooths the transition from the buttock to the thigh when the leg lifts forward or outward. Lower the value if the area looks too full. Raise it toward the maximum of 1.0 if you see a dent. Zero disables only this surface correction. Hip bone correction stays active.
+• Hip fold (0.00–1.00, default 1.00) — Lower this if the crease under the buttock looks too deep when lifting the leg high or spreading the legs. Zero removes the added crease in these poses. Hip contour also scales the crease, so Hip fold has no effect when Hip contour is zero.
+• Thigh pull (0.00–1.00, default 1.00) — Lower this if the top of the thigh looks stretched in the same poses. Zero removes the added pull. Clothing weighted to the same buttock and thigh bones follows this adjustment.
+Enable the hip on the relevant side for both sliders. Lowering either slider keeps volume protection and backward leg extension correction active.
 
 Clothing
 Turn on “Reduce clothing clipping” to show three sliders, each ranging from 0 to 2.5. Higher values push the fabric outward. Increase gradually if skin shows through, or decrease if the fabric bulges or floats. Zero disables that adjustment. If nothing changes, check the joint on the relevant side and try the pose below.

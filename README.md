@@ -2,9 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Joint corrections for Koikatsu (KK) and Koikatsu Sunshine (KKS)** · 1.0.2
+**Joint corrections for Koikatsu (KK) and Koikatsu Sunshine (KKS)** · 1.0.3
 
-[Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/JointRig_1.0.2_source.zip) · [Release notes](CHANGELOG.md) · [GPL-3.0](LICENSE)
+[Source](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/JointRig_1.0.3_source.zip) · [Release notes](CHANGELOG.md) · [GPL-3.0](LICENSE)
 
 KK_JointRig shapes the contours around joints as a character moves. In a deep squat, it rounds the front of the knee while keeping the thigh and calf in contact behind it. It softens the hollow where the thigh meets the hip during a high leg lift and lets the collarbone follow a raised arm. Fitted clothing follows the body to reduce clipping at elbows and knees.
 
@@ -12,8 +12,8 @@ Supports standard male and female characters in the main game, character editor 
 
 | Game | Download | Guide | DLL |
 | --- | --- | --- | --- |
-| **KK** | [KK_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KK_JointRig_1.0.2.zip) | [Guide](docs/1.0/Guide.en.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
-| **KKS** | [KKS_JointRig_1.0.2.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.2/KKS_JointRig_1.0.2.zip) | [Guide](docs/KKS/1.0/Guide.en.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
+| **KK** | [KK_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KK_JointRig_1.0.3.zip) | [Guide](docs/1.0/Guide.en.txt) | `BepInEx/plugins/KK_JointRig/KK_JointRig.dll` |
+| **KKS** | [KKS_JointRig_1.0.3.zip](https://github.com/EeEeX4/KK_JointRig/releases/download/v1.0.3/KKS_JointRig_1.0.3.zip) | [Guide](docs/KKS/1.0/Guide.en.txt) | `BepInEx/plugins/KKS_JointRig/KKS_JointRig.dll` |
 
 ![Front and back of the knee in a deep squat](docs/1.0/squat-grid40-en.png)
 
@@ -86,13 +86,15 @@ When binding a supported garment, the plugin creates shapes that push the fabric
 
 ## Adjusting strength
 
-All six values default to **1.0**. Pause on the pose you want to improve, adjust one value at a time in steps of 0.1, then replay the motion. Click a number to type a value. Press Enter to apply or Esc to cancel.
+All eight values default to **1.0**. Pause on the pose you want to improve, adjust one value at a time in steps of 0.1, then replay the motion. Click a number to type a value. Press Enter to apply or Esc to cancel.
 
 | Setting | Range | When to adjust |
 | --- | --- | --- |
 | Clavicle motion | 0–1.2 | Lower it if the shoulder shrugs too high. Raise it if the shoulder barely follows the arm. |
 | Thigh above knee | 0–1.5 | Raise it for a flat contour or lower it for a bulge above the bent knee. |
 | Hip contour | 0–1.0 | Lower it if the area looks too full. At 0 the hip bones still move and the surface correction is off. |
+| Hip fold | 0–1.0 | Lower this to soften the crease during high leg lifts or side splits. Hip contour must be above zero. |
+| Thigh pull | 0–1.0 | Lower this to reduce stretching at the top of the thigh. Both sliders preserve volume protection and backward extension correction. |
 | Underwear | 0–2.5 | Check the crotch and inner leg openings while sitting or lifting a leg. |
 | Stockings | 0–2.5 | Check the front of the knee in a deep bend. |
 | Sleeves | 0–2.5 | Check the tip and sides of the elbow with arms crossed. |

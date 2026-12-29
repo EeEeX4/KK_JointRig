@@ -90,7 +90,7 @@ namespace KK_KneeRig
             int ignored;
             if (EditsValid(root, out ignored)) return true;
 
-            if (HcSkin.ShouldThrottleBuild(HasBuilt, _edits.Count, _lastBuildFrame))
+            if (HcSkin.ShouldThrottleBuild(HasBuilt, _edits, _lastBuildFrame))
                 return false;
 
             _lastBuildFrame = Time.frameCount;
@@ -150,7 +150,7 @@ namespace KK_KneeRig
             bool transfer = TransferEnabled, manyBones = ManyBonesEnabled;
             if (!a.SameBindingOptions(transfer, manyBones) || !b.SameBindingOptions(transfer, manyBones))
                 return false;
-            SkinnedMeshRenderer[] all = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
             if (MeshSource.ComputeSmrSig(all) != observed) return false;
             HcSkin.ObserveRenderers(all);
             HcSkin.InvalidateBindings();
@@ -314,7 +314,7 @@ namespace KK_KneeRig
             int scanned = 0;
             int[] reasons = new int[9];
 
-            SkinnedMeshRenderer[] all = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
             HcSkin.ObserveRenderers(all);
             _lastSmrCount = all.Length;
             _lastSmrSig = MeshSource.ComputeSmrSig(all);
@@ -541,27 +541,12 @@ namespace KK_KneeRig
             };
             int fIdx, bIdx;
             bool reusedSlots;
-            HcSkin.PlanRegionSlots(rec, regionKey, manyBones, avoidIdx, out fIdx, out bIdx, out reusedSlots);
+            int tipIdx;
+            HcSkin.RegionSlot previous = HcSkin.PlanSlots(rec, regionKey, manyBones, avoidIdx,
+                rig.ElboTip != null ? 3 : 2, out fIdx, out bIdx, out tipIdx, out reusedSlots);
 
             int n = rec.CurrentBones.Length;
             int outLen = Math.Max(n, Math.Max(fIdx, bIdx) + 1);
-            HcSkin.RegionSlot previous = rec.FindSlot(regionKey);
-            int tipIdx = previous != null ? previous.TipIdx : -1;
-            if (previous == null && rig.ElboTip != null)
-            {
-                // Reserve a third index without disturbing an existing bone.
-                if (reusedSlots)
-                {
-                    int[] avoid = new int[avoidIdx.Length + 2];
-                    Array.Copy(avoidIdx, avoid, avoidIdx.Length);
-                    avoid[avoidIdx.Length] = fIdx;
-                    avoid[avoidIdx.Length + 1] = bIdx;
-                    bool recycled;
-                    HcSkin.PlanSingleRegionSlot(rec, regionKey, true, avoid, out tipIdx, out recycled);
-                }
-                else tipIdx = outLen;
-                if (tipIdx >= 255 && tipIdx >= n) tipIdx = -1;
-            }
             // A shaft duplicate must share the exact source transform and bind.
             // Only append a slot. Never recycle another plugin's live bone.
             int ridgeIdx = previous != null ? previous.RidgeIdx : Math.Max(outLen, tipIdx + 1);
@@ -889,6 +874,7 @@ namespace KK_KneeRig
                         profile.Match(v, verts[v], toFrame.MultiplyPoint3x4(verts[v]), geomLeft);
                     if (profile.Complete())
                     {
+                        profile.CheckSurface(src);
                         profile.Arm = armFallbackIdx;
                         profile.Fore = fa1Idx;
                         profile.HasArm3 = arm3Idx >= 0;
@@ -1804,7 +1790,7 @@ namespace KK_KneeRig
             }
             if (EditsValid(root)) return true;
 
-            if (HcSkin.ShouldThrottleBuild(HasBuilt, _edits.Count, _lastBuildFrame))
+            if (HcSkin.ShouldThrottleBuild(HasBuilt, _edits, _lastBuildFrame))
                 return false;
 
             _lastBuildFrame = Time.frameCount;
@@ -1822,7 +1808,7 @@ namespace KK_KneeRig
             ResetMeshes();
             rig.RefreshArmForSkinBuild();
 
-            SkinnedMeshRenderer[] all = root.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            SkinnedMeshRenderer[] all = SkinCandidates.Read(root);
             HcSkin.ObserveRenderers(all);
             _lastSmrCount = all.Length;
             _lastSmrSig = MeshSource.ComputeSmrSig(all);
