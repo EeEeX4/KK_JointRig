@@ -43,6 +43,13 @@ namespace KK_KneeRig
                     SomaBellyPatch.Method = late;
                     new PatchClassProcessor(harmony, typeof(SomaBellyPatch)).Patch();
                     Log.LogInfo("Soma Dynamics belly pose composition enabled");
+                    var release = t.GetMethod("ReleaseLayer", flags, null, Type.EmptyTypes, null);
+                    if (release != null && release.ReturnType == typeof(void))
+                    {
+                        SomaReleasePatch.Method = release;
+                        new PatchClassProcessor(harmony, typeof(SomaReleasePatch)).Patch();
+                        Log.LogInfo("Soma Dynamics belly layer release isolation enabled");
+                    }
                     return;
                 }
             }
@@ -69,6 +76,35 @@ namespace KK_KneeRig
             private static Exception Finalizer(RigDriver.TorsoPass __state, Exception __exception)
             {
                 __state.Finish(true);
+                return __exception;
+            }
+        }
+
+        // Soma also releases its last write in Update and on disable. At that
+        // point the live waist can still include our PREVIOUS pose. Expose the
+        // physics output so Soma can recognize and undo it before recapture.
+        // Inside the LateUpdate pass the layer is already removed, so this
+        // inner pass is a no-op. Finish(false) preserves the old pose frame.
+        [HarmonyPatch]
+        private static class SomaReleasePatch
+        {
+            internal static System.Reflection.MethodBase Method;
+            private static System.Reflection.MethodBase TargetMethod() { return Method; }
+
+            [HarmonyPriority(Priority.Last)]
+            private static void Prefix(ChaControl ___ChaControlRef, int ____partId, bool __runOriginal,
+                out RigDriver.TorsoPass __state)
+            {
+                __state = default(RigDriver.TorsoPass);
+                if (!__runOriginal || ____partId != _somaBellyId) return;
+                ShapeRoot root = ShapeRegistry.Find(___ChaControlRef);
+                if (root == null || !root.Waist.Applied) return;
+                __state.Begin(new ShapeBinding { Root = root, Bone = ShapeBone.Waist1 });
+            }
+
+            private static Exception Finalizer(RigDriver.TorsoPass __state, Exception __exception)
+            {
+                __state.Finish(false);
                 return __exception;
             }
         }
