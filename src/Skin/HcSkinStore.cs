@@ -735,7 +735,10 @@ namespace KK_KneeRig
                     DumpHistory.Record("MeshChange", rec.Smr, replacement, "RendererReplacedMesh",
                         rec.MeshId, rec.StockWeights.Length);
                 RestoreSkinCopy(rec, replacement);
-                RememberLoan(rec, replacement);
+                if (TryRebaseJellyPhysicBody(rec, replacement))
+                    InvalidateBindings();
+                else
+                    RememberLoan(rec, replacement);
             }
             else if (hasSmr && DumpHistory.Enabled && mesh != null && mesh.vertexCount != rec.StockWeights.Length)
                 DumpHistory.Record("MeshChange", rec.Smr, mesh, "VertexCountMismatch", rec.MeshId, rec.StockWeights.Length);
@@ -1195,6 +1198,11 @@ namespace KK_KneeRig
             for (int i = 0; i < bones.Length; i++)
                 if (bones[i] != null && bones[i].name.StartsWith("KB_", StringComparison.Ordinal))
                 {
+                    // With JellyPhysic active, a third-party replacement (e.g. contact refine)
+                    // can outlive a dropped MeshRecord on this renderer. Restore our own
+                    // KB slots to fallback bones in place instead of staying stuck forever.
+                    if (JellyPhysicCompat.Present && TryCleanOrphanKbSlots(smr, mesh, bones, out bones))
+                        break;
                     blocked = "UntrackedHelper";
                     if (DumpHistory.Enabled) DumpHistory.Record("BindingRejected", smr, mesh, blocked);
                     return false;

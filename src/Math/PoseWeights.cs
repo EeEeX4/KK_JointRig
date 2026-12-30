@@ -18,6 +18,12 @@ namespace KK_KneeRig
         internal static void Write(SkinnedMeshRenderer smr, Mesh visible, string name, float value)
         {
             if (smr == null || visible == null) return;
+            // JellyPhysic 2.0.1 SoftBody snapshots every body BlendShape weight and rebuilds
+            // the whole body when they change (SbChara.PollBodyShapes). JointRig's PSD channels
+            // on o_body_a change every pose, so keep those channels at zero while JellyPhysic is
+            // loaded. Garment channels and all bone/skin work are untouched. The zero is written
+            // once if needed, then PoseWeights.Write's equality check stops further calls.
+            if (JellyPhysicCompat.Present && JellyPhysicCompat.IsBody(smr)) value = 0f;
             int index = visible.GetBlendShapeIndex(name);
             // Skip only exact matches. Small changes also matter on a seek:
             // a dead band would preserve the last paused value indefinitely.
