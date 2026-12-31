@@ -25,7 +25,7 @@ namespace KK_KneeRig
     public partial class KneeRigPlugin : BaseUnityPlugin
     {
         public const string Guid = "kk.kneerig";
-        internal const string PluginVersion = "1.0.4";
+        internal const string PluginVersion = "1.0.4.2";
 #if KKS
         internal const string PluginName = "KKS_JointRig";
         internal const string ApiName = "KKSAPI";
