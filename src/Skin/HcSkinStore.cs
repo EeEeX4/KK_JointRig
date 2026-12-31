@@ -865,7 +865,8 @@ namespace KK_KneeRig
 
             _retiredRecords.Clear();
             foreach (MeshRecord rec in _meshRecords.Values)
-                if (rec.Mesh == null || rec.Smr == null || rec.Smr.sharedMesh != rec.Mesh || HasDeadHelpers(rec))
+                if (rec.Mesh == null || rec.Smr == null || IsAccessoryRenderer(rec.Smr)
+                    || rec.Smr.sharedMesh != rec.Mesh || HasDeadHelpers(rec))
                     _retiredRecords.Add(rec);
             for (int i = 0; i < _retiredRecords.Count; i++)
                 RestoreAndDropRecord(_retiredRecords[i]);
@@ -1303,6 +1304,7 @@ namespace KK_KneeRig
         internal static MeshRecord EnsureMeshRecord(Mesh mesh, SkinnedMeshRenderer smr,
             BoneWeight[] liveBw, Matrix4x4[] liveBp, Transform[] liveBones, MeshRecord source, Transform[] original)
         {
+            if (IsAccessoryRenderer(smr)) return null;
             if (!IsExclusiveMeshOwner(mesh, smr) || liveBw == null || liveBp == null || liveBones == null)
                 return null;
             int mid = mesh.GetInstanceID();
@@ -1878,6 +1880,41 @@ namespace KK_KneeRig
                 && _sceneMeshOwner.TryGetValue(id, out owner) && SameObject(owner, smr);
         }
 
+        // Accessory (ACP / normal slot) renderers are rebound by
+        // ChaAccessoryClothes.Start() and lose their ArmatureRoot on Maker reload.
+        // Never clone them or append KB_* helper bones: a stale 35-bone layout
+        // (31 destroyed stock slots + 4 helpers) collapses the upper body and
+        // makes fitted gloves clip into the arm.
+        private static readonly Dictionary<int, bool> _accessoryRendererCache = new Dictionary<int, bool>();
+        internal static bool IsAccessoryRenderer(SkinnedMeshRenderer smr)
+        {
+            if (smr == null) return false;
+            int id = smr.GetInstanceID();
+            bool cached;
+            if (_accessoryRendererCache.TryGetValue(id, out cached)) return cached;
+            bool found = false;
+            Transform t = smr.transform;
+            for (int depth = 0; t != null && depth < 16; depth++, t = t.parent)
+            {
+                Component[] comps = t.GetComponents<Component>();
+                for (int i = 0; i < comps.Length; i++)
+                {
+                    Component c = comps[i];
+                    if (c == null) continue;
+                    string tn = c.GetType().Name;
+                    if (tn == "ChaAccessoryClothes" || tn == "ChaAccessoryComponent")
+                    { found = true; break; }
+                }
+                if (found) break;
+                string n = t.name;
+                if (n != null && n.EndsWith("_acc", StringComparison.OrdinalIgnoreCase))
+                { found = true; break; }
+            }
+            if (_accessoryRendererCache.Count > 4096) _accessoryRendererCache.Clear();
+            _accessoryRendererCache[id] = found;
+            return found;
+        }
+
         internal static bool IsExclusiveMeshOwner(Mesh mesh, SkinnedMeshRenderer smr)
         {
             if (mesh == null || IsPending(mesh)) return false;
@@ -1913,6 +1950,7 @@ namespace KK_KneeRig
 
         private static bool CloneForRenderer(SkinnedMeshRenderer smr, Mesh src, bool body)
         {
+            if (IsAccessoryRenderer(smr)) return false;
             // Never evict a preview to clone a shared source. Retry on release.
             if (DisplayMesh(smr) != src) return false;
 
