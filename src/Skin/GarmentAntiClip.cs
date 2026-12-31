@@ -271,6 +271,7 @@ namespace KK_KneeRig
             {
                 SkinnedMeshRenderer smr = _smrScratch[i];
                 if (smr == null || AlreadyTracked(smr)) continue;
+                if (HcSkin.IsAccessoryRenderer(smr)) continue;
                 Mesh mesh = smr.sharedMesh;
                 if (mesh == null || mesh.vertexCount == 0) continue;
                 string name = smr.name ?? "";
