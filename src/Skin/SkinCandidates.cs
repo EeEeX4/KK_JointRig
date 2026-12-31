@@ -22,7 +22,7 @@ namespace KK_KneeRig
             int n = 0;
             for (int i = 0; i < all.Length; i++)
             {
-                if (IsProxy(all[i]) || (forBinding && !HcSkin.PrepareBodyMesh(all[i])))
+                if (IsProxy(all[i]) || HcSkin.IsAccessoryRenderer(all[i]) || (forBinding && !HcSkin.PrepareBodyMesh(all[i])))
                 {
                     HcSkin.ObserveRenderer(all[i]);
                     continue;
@@ -40,7 +40,7 @@ namespace KK_KneeRig
             int n = 0;
             for (int i = 0; i < all.Count; i++)
             {
-                if (IsProxy(all[i]) || !HcSkin.PrepareBodyMesh(all[i]))
+                if (IsProxy(all[i]) || HcSkin.IsAccessoryRenderer(all[i]) || !HcSkin.PrepareBodyMesh(all[i]))
                 {
                     HcSkin.ObserveRenderer(all[i]);
                     continue;
